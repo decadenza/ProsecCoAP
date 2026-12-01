@@ -26,6 +26,13 @@ namespace Coap
         bool _active : 8;
 
         /**
+         * @brief The 24-bit sequential number for message ordering.
+         * @see https://www.rfc-editor.org/rfc/rfc7641.html#section-4.4
+         * @see getNextSequentialNumber
+         */
+        uint32_t _sequentialNumber = 0;
+
+        /**
          * @brief The IP address of the observer.
          */
         IPAddress _ip;
@@ -147,6 +154,9 @@ namespace Coap
 
         /**
          * @brief The sequential number for notifications, as per specifications.
+         *
+         * The sequence number selected for a notification is greater that any preceeding
+         * notification to the same observer.
          *
          * As per https://datatracker.ietf.org/doc/html/rfc7641#section-4.4,
          * the sequence number MAY start at any value and MUST NOT increase so fast

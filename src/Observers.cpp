@@ -5,8 +5,9 @@ namespace Coap
 
     uint32_t Observer::getNextSequentialNumber()
     {
-        unsigned long currentTime = millis();
-        return currentTime & 0xFFFFFF; // Return only the least significant 24 bits.
+        // Return only the least significant 24 bits.
+        this->_sequentialNumber = (this->_sequentialNumber + 1) & 0xFFFFFF;
+        return this->_sequentialNumber;
     }
 
     void Observer::activate()
