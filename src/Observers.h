@@ -162,9 +162,6 @@ namespace Coap
          * the sequence number MAY start at any value and MUST NOT increase so fast
          * that it increases by more than 2^23 within less than 256 seconds.
          *
-         * As per implementation notes, using the local clock (e.g. millis()) is a
-         * simple way to meet this requirement.
-         *
          * @note Only the least significant 24 bits are used.
          */
         uint32_t getNextSequentialNumber();
