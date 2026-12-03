@@ -315,6 +315,41 @@ namespace Coap
         }
 
         /**
+         * @brief Force add an observer to the registry.
+         *
+         * It calls @link add(const Observer &observer) @endlink but, if the registry is full,
+         * it replaces a pseudo-random entry to make space for the new observer.
+         * Note that the RFC 7641 (Observing Resources in CoAP) allows a server to drop
+         * observations. Refer to https://datatracker.ietf.org/doc/html/rfc7641#section-3.6.
+         *
+         * @see add(const Observer &observer) for the non-forced version.
+         */
+        ErrorCode addForced(const Observer &observer)
+        {
+            ErrorCode err = add(observer);
+            if (err == Coap::ErrorCode::NOT_SUPPORTED)
+            {
+                // Registry is full, replace a pseudo-random observer.
+                size_t randomIndex = millis() % N;
+                this->_observers[randomIndex] = observer;
+                err = ErrorCode::OK;
+            }
+            return err;
+        }
+
+        /**
+         * @brief Force add an observer to the registry using IP, port, and token.
+         *
+         * @see addForced(const Observer &observer) for the observer-specific version.
+         * @see add(IPAddress ip, uint16_t port, const uint8_t *token, uint8_t tokenLength) for the non-forced version.
+         */
+        ErrorCode addForced(IPAddress ip, uint16_t port, const uint8_t *token, uint8_t tokenLength)
+        {
+            Observer new_observer(ip, port, token, tokenLength);
+            return this->addForced(new_observer);
+        }
+
+        /**
          * @brief Remove an observer from the registry.
          *
          * The observer must match the provided combination of IP address, port, token and token length.
