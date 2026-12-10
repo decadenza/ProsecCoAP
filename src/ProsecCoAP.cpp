@@ -96,8 +96,10 @@ namespace Coap
     {
         this->setCode(code);
         this->setType(type);
-        // Use the message id from the request.
-        this->setId(request.getId());
+        // If we are building an ACK response, we must copy the id from the request.
+        // Otherwise the response carries a new message id assigned by the sender.
+        if (type == MessageType::ACK)
+            this->setId(request.getId());
         // Use the token from the request, if present.
         size_t tokenLength = request.getTokenLength();
         const uint8_t *token = request.getToken();
