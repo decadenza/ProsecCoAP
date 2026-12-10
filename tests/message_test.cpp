@@ -63,14 +63,15 @@ void testIntoResponseChoosesTypeFromRequestType(void)
     TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, response.intoResponse(request, Coap::MessageCode::CONTENT));
     TEST_ASSERT_EQUAL(Coap::MessageType::NON, response.getType());
     TEST_ASSERT_EQUAL(Coap::MessageCode::CONTENT, response.getCode());
-    TEST_ASSERT_EQUAL(request.getId(), response.getId());
+    // request.getId(), response.getId() are generally different.
+    // A collision is not a problem, because a NON response is not matched by id.
     TEST_ASSERT_TRUE(response.matchesToken(token, sizeof(token)));
 
     request.setType(Coap::MessageType::CON);
     TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, response.intoResponse(request, Coap::MessageCode::CONTENT));
     TEST_ASSERT_EQUAL(Coap::MessageType::ACK, response.getType());
     TEST_ASSERT_EQUAL(Coap::MessageCode::CONTENT, response.getCode());
-    TEST_ASSERT_EQUAL(request.getId(), response.getId());
+    TEST_ASSERT_EQUAL(request.getId(), response.getId()); // Must match.
     TEST_ASSERT_TRUE(response.matchesToken(token, sizeof(token)));
 }
 
