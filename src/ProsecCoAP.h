@@ -289,10 +289,16 @@ namespace Coap
         /**
          * @brief Convert the message into a response to the given request.
          *
-         * The message ID is copied from the request.
-         * The type is set to @ref MessageType::ACK.
+         * A convenience method to build a response message from a request message.
+         *
          * The response code is set to the given input code.
-         * If the request has a token, the same token is copied to the response.
+         *
+         * It populates the message data based on the request and the desired @ref MessageType `type`.
+         * If `type` is @ref MessageType::ACK, the message ID and the token are copied from the request.
+         * If `type` is @ref MessageType::NON, the token is copied from the request,
+         * while the message ID is left untouched (server-assigned).
+         * If `type` is @ref MessageType::RST, the message ID is copied from the request and the token is left untouched.
+         * `type` set to @ref MessageType::CON is not supported, as a CON response makes no sense in CoAP.
          *
          * @param request The request message.
          * @param code The response message code.
@@ -306,7 +312,7 @@ namespace Coap
          * @brief Convert the message into a response to the given request.
          *
          * It chooses the response type automatically, based on the request type.
-         * It will chose use @ref MessageType::NON for non-confirmable requests and
+         * It will use @ref MessageType::NON for non-confirmable requests and
          * @ref MessageType::ACK for confirmable requests. The latter is the default
          * for any other message type.
          *

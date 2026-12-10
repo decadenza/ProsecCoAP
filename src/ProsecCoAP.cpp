@@ -94,20 +94,35 @@ namespace Coap
 
     ErrorCode Message::intoResponse(const Message &request, MessageCode code, MessageType type)
     {
+
+        if (type == MessageType::CON)
+        {
+            // A CON response makes no sense in CoAP.
+            return ErrorCode::NOT_SUPPORTED;
+        }
+
+        if (type == MessageType::ACK || type == MessageType::NON)
+        {
+            // ACK and NON responses must have the same token.
+            // Copy the token from the request, if present.
+            size_t tokenLength = request.getTokenLength();
+            const uint8_t *token = request.getToken();
+            ErrorCode err = this->setToken(token, tokenLength);
+            if (err != ErrorCode::OK)
+            {
+                return err; // Failed to set token in the response.
+            }
+        }
+
+        if (type == MessageType::ACK || type == MessageType::RST)
+        {
+            // Building a ACK or RST response, must have same ID.
+            this->setId(request.getId());
+        }
+
         this->setCode(code);
         this->setType(type);
-        // If we are building an ACK response, we must copy the id from the request.
-        // Otherwise the response carries a new message id assigned by the sender.
-        if (type == MessageType::ACK)
-            this->setId(request.getId());
-        // Use the token from the request, if present.
-        size_t tokenLength = request.getTokenLength();
-        const uint8_t *token = request.getToken();
-        ErrorCode err = this->setToken(token, tokenLength);
-        if (err != ErrorCode::OK)
-        {
-            return err; // Failed to set token in the response.
-        }
+
         return ErrorCode::OK;
     }
 
