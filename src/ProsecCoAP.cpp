@@ -95,12 +95,6 @@ namespace Coap
     ErrorCode Message::intoResponse(const Message &request, MessageCode code, MessageType type)
     {
 
-        if (type == MessageType::CON)
-        {
-            // A CON response makes no sense in CoAP.
-            return ErrorCode::NOT_SUPPORTED;
-        }
-
         if (type == MessageType::ACK || type == MessageType::NON)
         {
             // ACK and NON responses must have the same token.
