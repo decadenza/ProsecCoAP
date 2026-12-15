@@ -688,7 +688,7 @@ namespace Coap
          *         It returns @ref ErrorCode::NOT_FOUND if the Observe option is not present in the message.
          *         Other error codes may be returned.
          */
-        ErrorCode getObserveValue(uint32_t &observeValue);
+        ErrorCode getObserveValue(uint32_t &observeValue) const;
 
         /**
          * @brief Get the MAX_AGE option value from the message.
@@ -708,7 +708,7 @@ namespace Coap
          * @note The MAX_AGE option value is a 32-bit unsigned integer (0-4294967295 seconds, ~136 years).
          *       The default value of 60 seconds is set when the option is absent.
          */
-        ErrorCode getMaxAge(uint32_t &age);
+        ErrorCode getMaxAge(uint32_t &age) const;
 
         /**
          * @brief Add the MAX_AGE option to the message.
@@ -734,7 +734,7 @@ namespace Coap
          *
          * @return True if the message is an Observe register request, false in all other cases.
          */
-        bool isObserveRegister();
+        bool isObserveRegister() const;
 
         /**
          * @brief Check if the message is an Observe deregister GET request.
@@ -747,7 +747,7 @@ namespace Coap
          *
          * @return True if the message is an Observe deregister request, false in all other cases.
          */
-        bool isObserveDeregister();
+        bool isObserveDeregister() const;
 
         /**
          * @brief Convert the message into a notification message for the given observer.

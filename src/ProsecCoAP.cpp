@@ -949,7 +949,7 @@ namespace Coap
         return this->addPayload(payload, length);
     }
 
-    ErrorCode Message::getObserveValue(uint32_t &observeValue)
+    ErrorCode Message::getObserveValue(uint32_t &observeValue) const
     {
         OptionIterator it = this->getOptionIterator();
         Option option;
@@ -981,7 +981,7 @@ namespace Coap
         return err;
     }
 
-    bool Message::isObserveRegister()
+    bool Message::isObserveRegister() const
     {
         if (this->getCode() != MessageCode::GET)
         {
@@ -995,7 +995,7 @@ namespace Coap
         return false;
     }
 
-    bool Message::isObserveDeregister()
+    bool Message::isObserveDeregister() const
     {
         if (this->getCode() != MessageCode::GET)
         {
@@ -1009,7 +1009,7 @@ namespace Coap
         return false;
     }
 
-    ErrorCode Message::getMaxAge(uint32_t &age)
+    ErrorCode Message::getMaxAge(uint32_t &age) const
     {
         // If MAX_AGE option is not present, the default value is 60 seconds.
         age = 60;
