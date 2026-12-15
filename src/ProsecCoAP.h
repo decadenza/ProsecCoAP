@@ -597,27 +597,27 @@ namespace Coap
          * As per RFC 7252 Section 6.4/6.5, a query segment is encoded as a Uri-Query option
          * with the form `name=value` or, like in HTTP, just `name` when there is no associated value.
          *
-         * @param name The query parameter name to search for, not null terminated.
-         * @param length The length of @p name in bytes, **excluding** any null terminator (e.g. `strlen(name)`).
+         * @param name The null-terminated query parameter name to search for.
          * @param[out] out The buffer where the value associated with @p name is stored.
-         *                 It is left empty if the query has no `=value` part.
+         *                 It is left empty if the query has no `=value` part, for example a bare `flag` query,
+         *                 which still returns @ref ErrorCode::OK.
          * @param capacity The size of @p out, including space for the null terminator.
          * @return @ref ErrorCode::OK if a Uri-Query option matching @p name is found,
          *         @ref ErrorCode::NOT_FOUND otherwise. It returns @ref ErrorCode::INVALID_ARGUMENT
-         *         if an input pointer is null or a length is zero, and @ref ErrorCode::BUFFER_TOO_SMALL
+         *         if an input pointer is null, and @ref ErrorCode::BUFFER_TOO_SMALL
          *         if the value does not fit in @p out.
          *
          * Example usage:
          * @code{.cpp}
          * // For a message with the query "unit=celsius":
          * char value[16];
-         * if (msg.getQuery("unit", 4, value, sizeof(value)) == Coap::ErrorCode::OK)
+         * if (msg.getQuery("unit", value, sizeof(value)) == Coap::ErrorCode::OK)
          * {
          *   Serial.println(value); // Prints "celsius".
          * }
          * @endcode
          */
-        ErrorCode getQuery(const char *name, size_t length, char *out, size_t capacity) const;
+        ErrorCode getQuery(const char *name, char *out, size_t capacity) const;
 
         /**
          * @brief Get the payload from the message.

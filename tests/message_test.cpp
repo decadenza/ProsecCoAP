@@ -228,17 +228,21 @@ void testGetQuery(void)
     Coap::Message message;
     const uint8_t queryA[] = {'s', 'c', 'a', 'l', 'e', '=', 'm', 'e', 't', 'r', 'i', 'c'};
     const uint8_t queryB[] = {'u', 'n', 'i', 't', '=', 'c', 'e', 'l', 's', 'i', 'u', 's'};
+    const uint8_t queryC[] = {'=', 'k', 'e', 'l', 'v', 'i', 'n'};
     char insufficientValue[7];
     char value[16];
 
     TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, message.addOption(Coap::OptionNumber::URI_QUERY, queryA, sizeof(queryA)));
     TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, message.addOption(Coap::OptionNumber::URI_QUERY, queryB, sizeof(queryB)));
+    TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, message.addOption(Coap::OptionNumber::URI_QUERY, queryC, sizeof(queryC)));
 
     TEST_ASSERT_EQUAL(Coap::ErrorCode::BUFFER_TOO_SMALL,
-                      message.getQuery("unit", 4, insufficientValue, sizeof(insufficientValue)));
+                      message.getQuery("unit", insufficientValue, sizeof(insufficientValue)));
     TEST_ASSERT_EQUAL(Coap::ErrorCode::OK,
-                      message.getQuery("unit", 4, value, sizeof(value)));
+                      message.getQuery("unit", value, sizeof(value)));
     TEST_ASSERT_EQUAL_STRING("celsius", value);
+    TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, message.getQuery("", value, sizeof(value)));
+    TEST_ASSERT_EQUAL_STRING("kelvin", value);
 }
 
 void testGetMaxAgeReturnsDefaultWhenOptionAbsent(void)

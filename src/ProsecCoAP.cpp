@@ -1126,12 +1126,14 @@ namespace Coap
         return err == ErrorCode::NOT_FOUND ? ErrorCode::OK : err;
     }
 
-    ErrorCode Message::getQuery(const char *name, size_t length, char *out, size_t capacity) const
+    ErrorCode Message::getQuery(const char *name, char *out, size_t capacity) const
     {
-        if (name == nullptr || length == 0 || out == nullptr || capacity == 0)
+        if (name == nullptr || out == nullptr || capacity == 0)
         {
             return ErrorCode::INVALID_ARGUMENT;
         }
+
+        const size_t length = strlen(name);
 
         out[0] = '\0';
         OptionIterator it = this->getOptionIterator();
