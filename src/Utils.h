@@ -2,8 +2,7 @@
  * @file Utils.h
  * @brief Utility functions for the ProsecCoAP library.
  * */
-#ifndef __PROSECCOAP_UTILS_H__
-#define __PROSECCOAP_UTILS_H__
+#pragma once
 
 #include <string.h> // For memcpy.
 #include <stdint.h>
@@ -174,5 +173,3 @@ namespace Coap
         }
     }
 }
-
-#endif

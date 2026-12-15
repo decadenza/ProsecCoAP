@@ -3,8 +3,7 @@
  *
  * @brief This header file contains internal implementation functions, not meant for external use.
  */
-#ifndef DETAIL_H_INCLUDED
-#define DETAIL_H_INCLUDED
+#pragma once
 
 // Include common types.
 #include "../Definitions.h"
@@ -133,4 +132,3 @@ namespace Coap
 
     }
 }
-#endif // DETAIL_H_INCLUDED

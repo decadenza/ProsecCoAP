@@ -2,8 +2,7 @@
  * @file Definitions.h
  * @brief Shared definitions for the library.
  */
-#ifndef TYPES_H_INCLUDED
-#define TYPES_H_INCLUDED
+#pragma once
 
 // Explicitly include Arduino header for IPAddress definition.
 #include <Arduino.h>
@@ -358,5 +357,3 @@ namespace Coap
      */
     typedef void (*Callback)(Message &message, IPAddress ip, uint16_t port);
 }
-
-#endif // TYPES_H_INCLUDED

@@ -4,8 +4,7 @@
  *
  * Refer to LICENSE.txt for licensing information.
  */
-#ifndef __PROSECCOAP_H__
-#define __PROSECCOAP_H__
+#pragma once
 
 // Include common types and definitions.
 #include "Definitions.h"
@@ -1055,5 +1054,3 @@ namespace Coap
     };
 
 } // End of namespace Coap
-
-#endif

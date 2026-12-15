@@ -5,8 +5,7 @@
  *
  * It extends ProsecCoAP library with helpers structures to support the Observe mechanism as per RFC 7641.
  */
-#ifndef OBSERVERS_H_INCLUDED
-#define OBSERVERS_H_INCLUDED
+#pragma once
 
 #include "Definitions.h"
 
@@ -471,5 +470,3 @@ namespace Coap
         }
     };
 }
-
-#endif // OBSERVERS_H_INCLUDED
