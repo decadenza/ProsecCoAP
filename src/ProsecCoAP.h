@@ -1051,6 +1051,23 @@ namespace Coap
          * @return An error code indicating success or failure.
          */
         ErrorCode sendMessage(const Message &message, IPAddress ip, uint16_t port);
+
+        /**
+         * @brief Send a CoAP message to the specified observer.
+         *
+         * This is a convenience method that extracts the IP address and port from the observer
+         * and calls the primary sendMessage method.
+         *
+         * @param message The CoAP message to send.
+         * @param observer The observer to send the message to.
+         *
+         * @return An error code indicating success or failure.
+         * @see sendMessage(const Message &message, IPAddress ip, uint16_t port)
+         */
+        ErrorCode sendMessage(const Message &message, Observer observer)
+        {
+            return sendMessage(message, observer.getIp(), observer.getPort());
+        }
     };
 
 } // End of namespace Coap
