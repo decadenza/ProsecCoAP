@@ -22,7 +22,7 @@ namespace Coap
         /**
          * @brief Indicates whether the observer is currently active.
          */
-        bool _active : 8;
+        bool _active = false;
 
         /**
          * @brief The 24-bit sequential number for message ordering.
@@ -107,6 +107,23 @@ namespace Coap
          * Inactive observers are ignored by the registry and their slot can be reused to store new observers.
          */
         void activate();
+
+        /**
+         * @brief Mark the observer as seen, updating its last seen timestamp.
+         */
+        void markAsSeen()
+        {
+            this->_lastSeen = millis();
+        };
+
+        /**
+         * @brief Get the last seen timestamp of the observer.
+         * @return The last seen timestamp.
+         */
+        int getLastSeen()
+        {
+            return this->_lastSeen;
+        };
 
         /**
          * @brief Set the observer as deactivated.
