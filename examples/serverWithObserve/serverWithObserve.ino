@@ -165,7 +165,7 @@ void timeCallback(Coap::Message &message, IPAddress ip, uint16_t port)
         Coap::ErrorCode err = myObservers.remove(ip, port, message.getToken(), message.getTokenLength());
         if (err == Coap::ErrorCode::OK)
         {
-            response.intoResponse(message, Coap::MessageCode::VALID);
+            response.intoResponse(message, Coap::MessageCode::CONTENT);
             SERIAL_PRINTLN("Unsubscribed!");
         }
         else
