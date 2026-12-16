@@ -255,6 +255,37 @@ namespace Coap
         }
 
         /**
+         * @brief Find the index of an active observer in the registry.
+         *
+         * @param ip The IP address of the observer.
+         * @param port The port of the observer.
+         * @param token The token used by the observer.
+         * @param tokenLength The length of the token in bytes.
+         * @param[out] index The index of the matching observer. Only set if @ref ErrorCode::OK is returned.
+         * @return @ref ErrorCode::OK if a matching observer is found,
+         *         @ref ErrorCode::NOT_FOUND otherwise.
+         *
+         * @see operator[] to access the observer at the returned index.
+         */
+        ErrorCode find(IPAddress ip, uint16_t port, const uint8_t *token, uint8_t tokenLength, size_t &index) const
+        {
+            for (size_t i = 0; i < N; i++)
+            {
+                if (!this->_observers[i].isActive())
+                    continue; // Skip inactive observers.
+                if (this->_observers[i].getIp() == ip &&
+                    this->_observers[i].getPort() == port &&
+                    this->_observers[i].getTokenLength() == tokenLength &&
+                    memcmp(this->_observers[i].getToken(), token, tokenLength) == 0)
+                {
+                    index = i;
+                    return ErrorCode::OK;
+                }
+            }
+            return ErrorCode::NOT_FOUND;
+        }
+
+        /**
          * @brief Add a new active observer to the registry.
          *
          * If an active observer with same data already exists, it will not be added again.
@@ -299,20 +330,16 @@ namespace Coap
             }
 
             // We MUST check if the observer is already present before trying to add it, to avoid duplicates.
-            for (size_t i = 0; i < N; i++)
+            size_t existingIndex;
+            ErrorCode findErr = this->find(observer.getIp(), observer.getPort(), observer.getToken(), observer.getTokenLength(), existingIndex);
+            if (findErr == ErrorCode::OK)
             {
-                if (!this->_observers[i].isActive())
-                    continue; // Skip inactive observers.
-
-                // An observer is considered the same if it matches the combination of IP address, port, token and token length.
-                if (this->_observers[i].getIp() == observer.getIp() &&
-                    this->_observers[i].getPort() == observer.getPort() &&
-                    this->_observers[i].getTokenLength() == observer.getTokenLength() &&
-                    memcmp(this->_observers[i].getToken(), observer.getToken(), observer.getTokenLength()) == 0)
-                {
-                    // Matching active observer found. No need to add it again.
-                    return ErrorCode::OK;
-                }
+                // Matching active observer found. No need to add it again.
+                return ErrorCode::OK;
+            }
+            if (findErr != ErrorCode::NOT_FOUND)
+            {
+                return findErr;
             }
 
             // New observer.
@@ -380,26 +407,22 @@ namespace Coap
          */
         ErrorCode remove(IPAddress ip, uint16_t port, const uint8_t *token, uint8_t tokenLength)
         {
-            // Find the observer matching the given parameters and remove it.
-            for (size_t i = 0; i < N; i++)
+            size_t index;
+            ErrorCode findErr = this->find(ip, port, token, tokenLength, index);
+            if (findErr != ErrorCode::OK)
             {
-                if (!this->_observers[i].isActive())
-                    continue; // Skip inactive observers.
-                if (this->_observers[i].getIp() == ip &&
-                    this->_observers[i].getPort() == port &&
-                    this->_observers[i].getTokenLength() == tokenLength &&
-                    memcmp(this->_observers[i].getToken(), token, tokenLength) == 0)
-                {
-                    // Matching observer found. Remove it by marking it as inactive.
-                    this->_observers[i].deactivate();
-                    return ErrorCode::OK;
-                }
+                return findErr;
             }
-            return ErrorCode::NOT_FOUND;
+            // Matching observer found. Remove it by marking it as inactive.
+            this->_observers[index].deactivate();
+            return ErrorCode::OK;
         }
 
         /**
          * @brief Remove any observers with the given combination of IP and port.
+         *
+         * This method does not consider the token or token length when removing observers.
+         * It will remove all observers matching the given IP and port combination.
          *
          * @param ip The IP address of the observer(s) to remove.
          * @param port The port of the observer(s).
@@ -430,6 +453,9 @@ namespace Coap
 
         /**
          * @brief Remove any observers with the given IP.
+         *
+         * This method matches the IP address of the observer(s) and removes all observers with the given IP,
+         * regardless of their port or token.
          *
          * @param ip The IP address of the observer(s) to remove.
          * @return An error code indicating success or failure.
