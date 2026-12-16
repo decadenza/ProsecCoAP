@@ -49,6 +49,24 @@ void testFindIgnoresRemovedObservers(void)
     TEST_ASSERT_EQUAL(Coap::ErrorCode::NOT_FOUND, registry.find(IPAddress(), 5683, token, sizeof(token), index));
 }
 
+void testFindByObserverReturnsOkOnlyForActiveMatch(void)
+{
+    Coap::ObserverRegistry<2> registry;
+    const uint8_t token[] = {0x01, 0x02};
+    Coap::Observer observer(IPAddress(), 5683, token, sizeof(token));
+    Coap::Observer other(IPAddress(), 5683, token, 1);
+
+    size_t index;
+    TEST_ASSERT_EQUAL(Coap::ErrorCode::NOT_FOUND, registry.find(observer, index));
+    registry.add(observer);
+    TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, registry.find(observer, index));
+    TEST_ASSERT_EQUAL(0, index);
+    TEST_ASSERT_EQUAL(Coap::ErrorCode::NOT_FOUND, registry.find(other, index));
+
+    registry.remove(observer);
+    TEST_ASSERT_EQUAL(Coap::ErrorCode::NOT_FOUND, registry.find(observer, index));
+}
+
 int main(void)
 {
     UNITY_BEGIN();
@@ -56,6 +74,7 @@ int main(void)
     RUN_TEST(testFindReturnsIndexOfMatchingObserver);
     RUN_TEST(testFindReturnsNotFoundAndKeepsIndexUntouchedWhenNoMatch);
     RUN_TEST(testFindIgnoresRemovedObservers);
+    RUN_TEST(testFindByObserverReturnsOkOnlyForActiveMatch);
 
     return UNITY_END();
 }

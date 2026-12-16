@@ -286,6 +286,23 @@ namespace Coap
         }
 
         /**
+         * @brief Check whether an active observer matching the given observer is in the registry.
+         *
+         * Matches on IP address, port, token and token length.
+         *
+         * @param observer The observer to look for.
+         * @param[out] index The index of the matching observer. Only set if @ref ErrorCode::OK is returned.
+         * @return @ref ErrorCode::OK if a matching observer is found,
+         *         @ref ErrorCode::NOT_FOUND otherwise.
+         *
+         * @see find(IPAddress ip, uint16_t port, const uint8_t *token, uint8_t tokenLength, size_t &index) for the version that takes the individual fields.
+         */
+        ErrorCode find(const Observer observer, size_t &index) const
+        {
+            return this->find(observer.getIp(), observer.getPort(), observer.getToken(), observer.getTokenLength(), index);
+        }
+
+        /**
          * @brief Add a new active observer to the registry.
          *
          * If an active observer with same data already exists, it will not be added again.
@@ -321,7 +338,7 @@ namespace Coap
          *         It will return @ref ErrorCode::NOT_SUPPORTED if the registry is full
          *         and the observer cannot be added.
          */
-        ErrorCode add(Observer observer)
+        ErrorCode add(const Observer observer)
         {
             if (!observer.isActive())
             {
