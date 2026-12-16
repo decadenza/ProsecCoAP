@@ -245,6 +245,21 @@ void testGetQuery(void)
     TEST_ASSERT_EQUAL_STRING("kelvin", value);
 }
 
+void testGetQueryNotFoundBeforeLaterOption(void)
+{
+    Coap::Message message;
+    const uint8_t query[] = {'u', 'n', 'i', 't', '=', 'c'};
+    char value[16];
+
+    TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, message.addOption(Coap::OptionNumber::ACCEPT, nullptr, 0));
+    TEST_ASSERT_EQUAL(Coap::ErrorCode::NOT_FOUND, message.getQuery("interval", value, sizeof(value)));
+
+    TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, message.addOption(Coap::OptionNumber::URI_QUERY, query, sizeof(query)));
+    TEST_ASSERT_EQUAL(Coap::ErrorCode::NOT_FOUND, message.getQuery("interval", value, sizeof(value)));
+    TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, message.getQuery("unit", value, sizeof(value)));
+    TEST_ASSERT_EQUAL_STRING("c", value);
+}
+
 void testGetMaxAgeReturnsDefaultWhenOptionAbsent(void)
 {
     Coap::Message message;
@@ -296,6 +311,7 @@ int main()
     RUN_TEST(testAddPathAndGetPathRoundtrip);
     RUN_TEST(testAddPathRejectsInvalidQuerySeparatorPosition);
     RUN_TEST(testGetQuery);
+    RUN_TEST(testGetQueryNotFoundBeforeLaterOption);
     RUN_TEST(testGetMaxAgeReturnsDefaultWhenOptionAbsent);
     RUN_TEST(testSetMaxAgeStoresMinimalEncodingAndReadsBack);
     RUN_TEST(testUriRegistryFindMatchesSecondRegisteredPath);

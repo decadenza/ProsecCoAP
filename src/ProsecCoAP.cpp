@@ -1144,7 +1144,7 @@ namespace Coap
             if (opt.number < OptionNumber::URI_QUERY)
                 continue;
             if (opt.number != OptionNumber::URI_QUERY)
-                break; // Options are ordered, no more Uri-Query options to check.
+                return ErrorCode::NOT_FOUND; // Options are ordered, no more Uri-Query options to check.
             if (opt.length < length || memcmp(opt.value, name, length) != 0)
                 continue; // Name does not match this segment.
             if (opt.length == length)
@@ -1163,7 +1163,7 @@ namespace Coap
             out[valueLength] = '\0';
             return ErrorCode::OK;
         }
-        return err == ErrorCode::NOT_FOUND ? ErrorCode::NOT_FOUND : err;
+        return err;
     }
 
     void Detail::RetransmissionEntry::set(Coap::Message message, IPAddress ip, uint16_t port)
