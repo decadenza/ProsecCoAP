@@ -6,7 +6,6 @@ ARDUINO_BOARDS = arduino:avr:uno arduino:avr:mega arduino:mbed_giga:giga
 ARDUINO_EXAMPLES = messageBuilder client server serverWithObserve
 
 
- 
 # Build for all. The first failure will stop the process.
 .PHONY: all
 all: arduino esp32 esp8266
@@ -36,7 +35,7 @@ esp8266:
 	echo "Compiling esp8266..."; \
 	$(CLI) compile --fqbn esp8266:esp8266:nodemcuv2 --library . examples/serverEsp8266/serverEsp8266.ino || exit 1;
 
-	# Build all firmware documentation.
+# Build all firmware documentation.
 .PHONY: doc
 doc:
 	doxygen
@@ -52,7 +51,6 @@ doc-open: doc
 	else \
 		xdg-open "$(shell pwd)/html/index.html"; \
 	fi
-
 
 .PHONY: test
 test:

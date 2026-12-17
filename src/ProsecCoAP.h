@@ -23,7 +23,7 @@
 
 /**
  * @namespace Coap
- * @brief Namespace for the library.
+ * @brief Main namespace.
  *
  * All library enums, classes and functions are defined within this namespace.
  */

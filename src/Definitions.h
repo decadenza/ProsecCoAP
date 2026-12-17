@@ -1,6 +1,6 @@
 /**
  * @file Definitions.h
- * @brief Shared definitions for the library.
+ * @brief Shared definitions.
  */
 #pragma once
 

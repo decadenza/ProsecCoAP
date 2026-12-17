@@ -1,6 +1,9 @@
 /**
  * @file Message.h
  * @brief Defines the Message class, options and related functionality.
+ *
+ * Provides functionalities to handle CoAP messages, both for building and parsing them.
+ * This includes IDs, options, tokens, etc.
  */
 #pragma once
 

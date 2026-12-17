@@ -13,7 +13,7 @@ namespace Coap
     class OptionIterator;
 
     /**
-     * @brief Internal details of the library. Not for public use.
+     * @brief Internal details of the library, not for public use.
      */
     namespace Detail
     {
