@@ -273,6 +273,55 @@ namespace Coap
     };
 
     /**
+     * @brief Check if an option number is critical.
+     * @param number The option number.
+     * @return True if the option is critical, false otherwise.
+     *
+     * @see https://datatracker.ietf.org/doc/html/rfc7252#section-5.4.6
+     */
+    constexpr bool isCritical(OptionNumber number)
+    {
+        return (static_cast<uint16_t>(number) & 1) != 0;
+    }
+
+    /**
+     * @brief Check if an option number is elective.
+     * @param number The option number.
+     * @return True if the option is elective, false otherwise.
+     *
+     * @see isCriticalOption()
+     * @see https://datatracker.ietf.org/doc/html/rfc7252#section-5.4.6
+     */
+    constexpr bool isElective(OptionNumber number)
+    {
+        return !isCritical(number);
+    }
+
+    /**
+     * @brief Check if an option number is unsafe.
+     * @param number The option number.
+     * @return True if the option is unsafe to forward, false if safe.
+     *
+     * @see https://datatracker.ietf.org/doc/html/rfc7252#section-5.4.6
+     */
+    constexpr bool isUnsafe(OptionNumber number)
+    {
+        return (static_cast<uint16_t>(number) & 2) != 0;
+    }
+
+    /**
+     * @brief Check if an option number is a No-Cache-Key option.
+     * @param number The option number.
+     * @return True if the option is a No-Cache-Key option, false otherwise.
+     *
+     * @see https://datatracker.ietf.org/doc/html/rfc7252#section-5.4.6
+     */
+    constexpr bool isNoCacheKey(OptionNumber number)
+    {
+        return (static_cast<uint16_t>(number) & 0x1e) == 0x1c;
+    }
+
+    /**
      * @brief The CoAP content format.
      *
      * The numeric identifier can be in the range 0-65535.
