@@ -139,9 +139,9 @@ constexpr uint8_t COAP_PAYLOAD_MARKER = 0xFF;
  */
 constexpr uint16_t COAP_DEFAULT_PORT = 5683;
 /**
- * @brief Helper to encode class and detail into a 8-bit response code as defined in RFC 7252.
+ * @brief Encode class and detail into a 8-bit response code as defined in RFC 7252.
  */
-constexpr uint8_t COAP_CODE_ENCODE(uint8_t class_, uint8_t detail) { return (class_ << 5) | (detail); }
+constexpr uint8_t MessageCodeEncode(uint8_t class_, uint8_t detail) { return (class_ << 5) | (detail); }
 /**
  * @brief The maximum length of a CoAP token.
  *
@@ -192,64 +192,64 @@ namespace Coap
     enum class MessageCode : uint8_t
     {
         /** Empty message */
-        EMPTY = COAP_CODE_ENCODE(0, 0),
+        EMPTY = MessageCodeEncode(0, 0),
 
         // SECTION 0.xx Request MessageCodes
-        GET = COAP_CODE_ENCODE(0, 1),
-        POST = COAP_CODE_ENCODE(0, 2),
-        PUT = COAP_CODE_ENCODE(0, 3),
-        DELETE = COAP_CODE_ENCODE(0, 4),
+        GET = MessageCodeEncode(0, 1),
+        POST = MessageCodeEncode(0, 2),
+        PUT = MessageCodeEncode(0, 3),
+        DELETE = MessageCodeEncode(0, 4),
         // !SECTION End of 0.xx Request MessageCodes
 
         // SECTION 2.xx Success response codes
         /** Like HTTP 201 "Created", only used in response to POST and PUT requests. */
-        CREATED = COAP_CODE_ENCODE(2, 1),
+        CREATED = MessageCodeEncode(2, 1),
         /** Like HTTP 204 "No Content", only used in response to DELETE or POST requests that cause the resource to cease being available. */
-        DELETED = COAP_CODE_ENCODE(2, 2),
+        DELETED = MessageCodeEncode(2, 2),
         /** Related to HTTP 304 "Not Modified", indicates the response identified by the entity-tag is valid. */
-        VALID = COAP_CODE_ENCODE(2, 3),
+        VALID = MessageCodeEncode(2, 3),
         /** Like HTTP 204 "No Content", only used in response to POST and PUT requests. */
-        CHANGED = COAP_CODE_ENCODE(2, 4),
+        CHANGED = MessageCodeEncode(2, 4),
         /** Like HTTP 200 "OK", only used in response to GET requests. */
-        CONTENT = COAP_CODE_ENCODE(2, 5),
+        CONTENT = MessageCodeEncode(2, 5),
         // !SECTION End of 2.xx Success response codes
 
         // SECTION 4.xx Client Error response codes
         /** Like HTTP 400 "Bad Request". */
-        BAD_REQUEST = COAP_CODE_ENCODE(4, 0),
+        BAD_REQUEST = MessageCodeEncode(4, 0),
         /** The client is not authorized to perform the requested action. */
-        UNAUTHORIZED = COAP_CODE_ENCODE(4, 1),
+        UNAUTHORIZED = MessageCodeEncode(4, 1),
         /** The request could not be understood due to one or more unrecognized or malformed options. */
-        BAD_OPTION = COAP_CODE_ENCODE(4, 2),
+        BAD_OPTION = MessageCodeEncode(4, 2),
         /** Like HTTP 403 "Forbidden". */
-        FORBIDDEN = COAP_CODE_ENCODE(4, 3),
+        FORBIDDEN = MessageCodeEncode(4, 3),
         /** Like HTTP 404 "Not Found". */
-        NOT_FOUND = COAP_CODE_ENCODE(4, 4),
+        NOT_FOUND = MessageCodeEncode(4, 4),
         /** Like HTTP 405 "Method Not Allowed" but with no parallel to the "Allow" header field. */
-        METHOD_NOT_ALLOWED = COAP_CODE_ENCODE(4, 5),
+        METHOD_NOT_ALLOWED = MessageCodeEncode(4, 5),
         /** Like HTTP 406 "Not Acceptable", but with no response entity. */
-        NOT_ACCEPTABLE = COAP_CODE_ENCODE(4, 6),
+        NOT_ACCEPTABLE = MessageCodeEncode(4, 6),
         /** Like HTTP 412 "Precondition Failed". */
-        PRECONDITION_FAILED = COAP_CODE_ENCODE(4, 12),
+        PRECONDITION_FAILED = MessageCodeEncode(4, 12),
         /** Like HTTP 413 "Request Entity Too Large". */
-        REQUEST_ENTITY_TOO_LARGE = COAP_CODE_ENCODE(4, 13),
+        REQUEST_ENTITY_TOO_LARGE = MessageCodeEncode(4, 13),
         /** Like HTTP 415 "Unsupported Media MessageType". */
-        UNSUPPORTED_CONTENT_FORMAT = COAP_CODE_ENCODE(4, 15),
+        UNSUPPORTED_CONTENT_FORMAT = MessageCodeEncode(4, 15),
         // !SECTION End of 4.xx Client Error response codes
 
         // SECTION 5.xx Server Error response codes
         /** Like HTTP 500 "Internal Server Error". */
-        INTERNAL_SERVER_ERROR = COAP_CODE_ENCODE(5, 0),
+        INTERNAL_SERVER_ERROR = MessageCodeEncode(5, 0),
         /** Like HTTP 501 "Not Implemented". */
-        NOT_IMPLEMENTED = COAP_CODE_ENCODE(5, 1),
+        NOT_IMPLEMENTED = MessageCodeEncode(5, 1),
         /** Like HTTP 502 "Bad Gateway". */
-        BAD_GATEWAY = COAP_CODE_ENCODE(5, 2),
+        BAD_GATEWAY = MessageCodeEncode(5, 2),
         /** Like HTTP 503 "Service Unavailable" but uses Max-Age Option instead of "Retry-After" header. */
-        SERVICE_UNAVAILABLE = COAP_CODE_ENCODE(5, 3),
+        SERVICE_UNAVAILABLE = MessageCodeEncode(5, 3),
         /** Like HTTP 504 "Gateway Timeout". */
-        GATEWAY_TIMEOUT = COAP_CODE_ENCODE(5, 4),
+        GATEWAY_TIMEOUT = MessageCodeEncode(5, 4),
         /** The server is unable or unwilling to act as a forward-proxy for the URI specified in the Proxy-Uri Option. */
-        PROXYING_NOT_SUPPORTED = COAP_CODE_ENCODE(5, 5),
+        PROXYING_NOT_SUPPORTED = MessageCodeEncode(5, 5),
         // !SECTION End of 5.xx Server Error response codes
     };
 
@@ -262,9 +262,8 @@ namespace Coap
      */
     constexpr bool isRequest(MessageCode code)
     {
-        const uint8_t value = static_cast<uint8_t>(code);
-        return value >= COAP_CODE_ENCODE(0, 1) && value <= COAP_CODE_ENCODE(0, 31);
-    }
+        return static_cast<uint8_t>(code) >= MessageCodeEncode(0, 1) && static_cast<uint8_t>(code) <= MessageCodeEncode(0, 31);
+    };
 
     /**
      * @brief Check if a message code represents a response.
@@ -275,9 +274,8 @@ namespace Coap
      */
     constexpr bool isResponse(MessageCode code)
     {
-        const uint8_t value = static_cast<uint8_t>(code);
-        return value >= COAP_CODE_ENCODE(2, 0) && value <= COAP_CODE_ENCODE(5, 31);
-    }
+        return static_cast<uint8_t>(code) >= MessageCodeEncode(2, 0) && static_cast<uint8_t>(code) <= MessageCodeEncode(5, 31);
+    };
 
     /**
      * CoAP Option Numbers

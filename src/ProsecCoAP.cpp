@@ -5,7 +5,7 @@
 namespace Coap
 {
 
-    void Detail::RetransmissionEntry::set(Coap::Message message, IPAddress ip, uint16_t port)
+    void Detail::RetransmissionEntry::set(Message message, IPAddress ip, uint16_t port)
     {
         this->message = message;
         this->attempts = 0; // Mark as valid entry.
@@ -153,7 +153,7 @@ namespace Coap
                     // NOTE: The easiest way to test this is to:
                     // 1. Keep a terminal with coap-server-notls -v 9 open.
                     // 2. Execute printf "\x40\x00\x00\x00" | nc -u -w 2 <IP> <PORT>
-                    Coap::Message msg(Coap::MessageType::RST, Coap::MessageCode::EMPTY, incomingMessage.getId());
+                    Message msg(MessageType::RST, MessageCode::EMPTY, incomingMessage.getId());
                     this->send(msg, (this->_udp)->remoteIP(), (this->_udp)->remotePort());
                     continue; // Move to the next incoming message.
                 }
