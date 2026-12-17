@@ -143,8 +143,9 @@ namespace Coap
                 // !SECTION
 
                 MessageCode code = incomingMessage.getCode();
+                MessageType type = incomingMessage.getType();
 
-                if (code == MessageCode::EMPTY && incomingMessage.getType() == MessageType::CON)
+                if (code == MessageCode::EMPTY && type == MessageType::CON)
                 {
                     // ANCHOR: Handle empty confirmable messages (CoAP pings).
                     // Reply with a reset message as per https://datatracker.ietf.org/doc/html/rfc7252#section-4.2.
@@ -158,9 +159,12 @@ namespace Coap
                     continue; // Move to the next incoming message.
                 }
 
-                if (isRequest(code))
+                // SECTION Routing request, response and empty messages.
+                // https://datatracker.ietf.org/doc/html/rfc7252#section-4.3 Table 1
+                if (isRequest(code) && (type == MessageType::CON || type == MessageType::NON))
                 {
                     // ANCHOR Handle a request message.
+                    // https://datatracker.ietf.org/doc/html/rfc7252#section-4.3 Table 1
                     // https://datatracker.ietf.org/doc/html/rfc7252#section-5.1
 
                     // Match the message URI to the registered handlers.
@@ -174,13 +178,11 @@ namespace Coap
                     // Handler found. Call it.
                     handler(incomingMessage, (this->_udp)->remoteIP(), (this->_udp)->remotePort());
                 }
-                else if (isResponse(code) || code == MessageCode::EMPTY)
+                else if (
+                    isResponse(code) && (type == MessageType::CON || type == MessageType::NON || type == MessageType::ACK) ||
+                    code == MessageCode::EMPTY && (type == MessageType::ACK || type == MessageType::RST))
                 {
-                    // ANCHOR This is a response message.
-                    // As per specs, "A response is identified by the Code field in the CoAP header being
-                    // set to a Response Code."
-                    // Empty messages (Code 0.00) are also considered responses, with the exception
-                    // of the empty CON (handled above).
+                    // ANCHOR This is a response (or empty) message. Send to the handler.
 
                     // Match the response to an outstanding request in the retransmission queue, if present.
                     // This will match ACK or RST messages to their corresponding CON requests.
@@ -196,7 +198,7 @@ namespace Coap
                 }
                 else
                 {
-                    // Ignore a message with an unrecognized code.
+                    // Unexpected message. Ignore.
                     continue;
                 }
             }
