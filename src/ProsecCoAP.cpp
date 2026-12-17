@@ -135,7 +135,7 @@ namespace Coap
                 // A token must be between 0-8 bytes.
                 // Values 9-15 are not permitted.
                 // See https://datatracker.ietf.org/doc/html/rfc7252#section-3
-                if (incomingMessage.getTokenLength() > 8)
+                if (incomingMessage.getTokenLength() > COAP_MAX_TOKEN_LENGTH)
                 {
                     continue; // Ignore the message.
                 }
