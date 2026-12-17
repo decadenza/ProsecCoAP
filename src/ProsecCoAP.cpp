@@ -124,12 +124,23 @@ namespace Coap
             // fromUdp() returns ErrorCode::OK while there are incoming messages.
             while ((err = Message::fromUdp(this->_udp, incomingMessage)) == ErrorCode::OK)
             {
+                // SECTION General message validation.
                 // Ignore messages that do not match the version.
                 // https://datatracker.ietf.org/doc/html/rfc7252#section-3
                 if (incomingMessage.getVersion() != COAP_VERSION)
                 {
                     continue; // Ignore the message.
                 }
+
+                // A token must be between 0-8 bytes.
+                // Values 9-15 are not permitted.
+                // See https://datatracker.ietf.org/doc/html/rfc7252#section-3
+                if (incomingMessage.getTokenLength() > 8)
+                {
+                    continue; // Ignore the message.
+                }
+
+                // !SECTION
 
                 // Process the incoming message.
                 MessageCode code = incomingMessage.getCode();
