@@ -322,6 +322,7 @@ namespace Coap
         /**
          * @brief Get the message length.
          * @return The length of the message in bytes.
+         * @see COAP_MAX_MESSAGE_SIZE
          */
         size_t getLength() const
         {
