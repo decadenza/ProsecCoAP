@@ -248,7 +248,7 @@ namespace Coap
     };
 
     /**
-     * CoAP Option Numbers Registry
+     * CoAP Option Numbers
      *
      * https://datatracker.ietf.org/doc/html/rfc7252#section-12.2
      */
@@ -258,6 +258,10 @@ namespace Coap
         URI_HOST = 3,
         E_TAG = 4,
         IF_NONE_MATCH = 5,
+        /**
+         * @brief Observe option.
+         * @see https://datatracker.ietf.org/doc/html/rfc7641
+         */
         OBSERVE = 6,
         URI_PORT = 7,
         LOCATION_PATH = 8,
@@ -289,7 +293,7 @@ namespace Coap
      * @param number The option number.
      * @return True if the option is elective, false otherwise.
      *
-     * @see isCriticalOption()
+     * @see isCritical(OptionNumber number)
      * @see https://datatracker.ietf.org/doc/html/rfc7252#section-5.4.6
      */
     constexpr bool isElective(OptionNumber number)
@@ -322,7 +326,7 @@ namespace Coap
     }
 
     /**
-     * @brief The CoAP content format.
+     * @brief Payload content format identifiers.
      *
      * The numeric identifier can be in the range 0-65535.
      * See https://datatracker.ietf.org/doc/html/rfc7252#section-5.10.3
