@@ -142,7 +142,6 @@ namespace Coap
 
                 // !SECTION
 
-                // Process the incoming message.
                 MessageCode code = incomingMessage.getCode();
 
                 if (code == MessageCode::EMPTY && incomingMessage.getType() == MessageType::CON)
@@ -159,12 +158,9 @@ namespace Coap
                     continue; // Move to the next incoming message.
                 }
 
-                if (code == MessageCode::GET ||
-                    code == MessageCode::POST ||
-                    code == MessageCode::PUT ||
-                    code == MessageCode::DELETE)
+                if (isRequest(code))
                 {
-                    // ANCHOR This is a request message.
+                    // ANCHOR Handle a request message.
                     // https://datatracker.ietf.org/doc/html/rfc7252#section-5.1
 
                     // Match the message URI to the registered handlers.
@@ -178,7 +174,7 @@ namespace Coap
                     // Handler found. Call it.
                     handler(incomingMessage, (this->_udp)->remoteIP(), (this->_udp)->remotePort());
                 }
-                else
+                else if (isResponse(code) || code == MessageCode::EMPTY)
                 {
                     // ANCHOR This is a response message.
                     // As per specs, "A response is identified by the Code field in the CoAP header being
@@ -197,6 +193,11 @@ namespace Coap
                                                (this->_udp)->remoteIP(),
                                                (this->_udp)->remotePort());
                     }
+                }
+                else
+                {
+                    // Ignore a message with an unrecognized code.
+                    continue;
                 }
             }
         }

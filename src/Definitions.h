@@ -254,6 +254,32 @@ namespace Coap
     };
 
     /**
+     * @brief Check if a message code represents a request.
+     * @param code The message code.
+     * @return True if the code is a request, false otherwise.
+     *
+     * @see https://datatracker.ietf.org/doc/html/rfc7252#section-12.1
+     */
+    constexpr bool isRequest(MessageCode code)
+    {
+        const uint8_t value = static_cast<uint8_t>(code);
+        return value >= COAP_CODE_ENCODE(0, 1) && value <= COAP_CODE_ENCODE(0, 31);
+    }
+
+    /**
+     * @brief Check if a message code represents a response.
+     * @param code The message code.
+     * @return True if the code is a response, false otherwise.
+     *
+     * @see https://datatracker.ietf.org/doc/html/rfc7252#section-12.1
+     */
+    constexpr bool isResponse(MessageCode code)
+    {
+        const uint8_t value = static_cast<uint8_t>(code);
+        return value >= COAP_CODE_ENCODE(2, 0) && value <= COAP_CODE_ENCODE(5, 31);
+    }
+
+    /**
      * CoAP Option Numbers
      *
      * https://datatracker.ietf.org/doc/html/rfc7252#section-12.2
