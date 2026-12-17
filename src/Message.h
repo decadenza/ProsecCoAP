@@ -27,13 +27,13 @@ namespace Coap
      * @param[out] buffer The buffer to store the generated token. It must be at least `length` bytes long.
      * @return An error code indicating success or failure. Particularly, it returns @ref ErrorCode::INVALID_ARGUMENT if the token length exceeds @ref COAP_MAX_TOKEN_LENGTH.
      *
-     * @see Message::addRandomToken(size_t length) for a method that generates a random token and directly adds it to a message.
+     * @see Message::addRandomToken(uint8_t length) for a method that generates a random token and directly adds it to a message.
      *
      * @note As per protocol specifications, *a client sending a request without using Transport Layer Security
      *       SHOULD use a nontrivial, randomized token to guard
      *       against spoofing of responses*.
      */
-    ErrorCode getRandomToken(size_t length, uint8_t *buffer);
+    ErrorCode getRandomToken(uint8_t length, uint8_t *buffer);
 
     /** @} */ // End of Functions group
     // !SECTION End of Functions.
@@ -372,7 +372,7 @@ namespace Coap
          * @brief Get the current token length.
          * @return The token length in bytes.
          */
-        size_t getTokenLength() const;
+        uint8_t getTokenLength() const;
 
         /**
          * @brief Sets the token of the message with the given value and length.
@@ -385,9 +385,9 @@ namespace Coap
          *         it returns @ref ErrorCode::INVALID_ARGUMENT if the token length exceeds @ref COAP_MAX_TOKEN_LENGTH.
          *
          * The token matches the request to the response (application level).
-         * @see matchesToken(const uint8_t *token, size_t length) to check if the message token matches a given token.
+         * @see matchesToken(const uint8_t *token, uint8_t length) to check if the message token matches a given token.
          */
-        ErrorCode setToken(const uint8_t *token, size_t length);
+        ErrorCode setToken(const uint8_t *token, uint8_t length);
 
         /**
          * @brief Add a token of the given length to the message.
@@ -409,7 +409,7 @@ namespace Coap
          * const uint8_t* token = msg.addRandomToken(4);
          * @endcode
          */
-        ErrorCode addRandomToken(size_t length);
+        ErrorCode addRandomToken(uint8_t length);
 
         /**
          * @brief Get the pointer to the current token.
@@ -439,7 +439,7 @@ namespace Coap
          *
          * @note Zero-length tokens are valid. Two messages with zero-length tokens are considered to match each other.
          */
-        bool matchesToken(const uint8_t *token, size_t length) const;
+        bool matchesToken(const uint8_t *token, uint8_t length) const;
 
         /**
          * @brief Return an iterator over the message options.

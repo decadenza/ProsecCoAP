@@ -6,7 +6,7 @@
 
 namespace Coap
 {
-    ErrorCode getRandomToken(size_t length, uint8_t *buffer)
+    ErrorCode getRandomToken(uint8_t length, uint8_t *buffer)
     {
         if (length > COAP_MAX_TOKEN_LENGTH)
         {
@@ -100,7 +100,7 @@ namespace Coap
         {
             // ACK and NON responses must have the same token.
             // Copy the token from the request, if present.
-            size_t tokenLength = request.getTokenLength();
+            uint8_t tokenLength = request.getTokenLength();
             const uint8_t *token = request.getToken();
             ErrorCode err = this->setToken(token, tokenLength);
             if (err != ErrorCode::OK)
@@ -125,7 +125,7 @@ namespace Coap
     {
         // Overwrite any existing token and add the observer token.
         const uint8_t *observerToken = observer.getToken();
-        size_t observerTokenLength = observer.getTokenLength();
+        uint8_t observerTokenLength = observer.getTokenLength();
         ErrorCode err = this->setToken(observerToken, observerTokenLength); // It overwrites any existing token in the message.
         if (err != ErrorCode::OK)
         {
@@ -253,13 +253,13 @@ namespace Coap
         return static_cast<MessageCode>(this->_message[1]);
     }
 
-    size_t Message::getTokenLength() const
+    uint8_t Message::getTokenLength() const
     {
         // Extract token length from the first byte of the message.
         return this->_message[0] & 0x0F;
     }
 
-    ErrorCode Message::setToken(const uint8_t *token, size_t length)
+    ErrorCode Message::setToken(const uint8_t *token, uint8_t length)
     {
         if (length > COAP_MAX_TOKEN_LENGTH)
         {
@@ -271,7 +271,7 @@ namespace Coap
         }
 
         // SECTION Remove any existing token.
-        size_t existingTokenLength = this->_message[0] & 0x0F; // Get existing token length.
+        uint8_t existingTokenLength = this->_message[0] & 0x0F; // Get existing token length.
         if (existingTokenLength > COAP_MAX_TOKEN_LENGTH)
         {
             return ErrorCode::MALFORMED_MESSAGE;
@@ -296,7 +296,7 @@ namespace Coap
         return ErrorCode::OK;
     }
 
-    ErrorCode Message::addRandomToken(size_t length)
+    ErrorCode Message::addRandomToken(uint8_t length)
     {
 
         // SECTION Generate a random token.
@@ -319,9 +319,9 @@ namespace Coap
         return this->_message + COAP_HEADER_SIZE;
     }
 
-    bool Message::matchesToken(const uint8_t *token, size_t length) const
+    bool Message::matchesToken(const uint8_t *token, uint8_t length) const
     {
-        size_t tokenLength = this->getTokenLength();
+        uint8_t tokenLength = this->getTokenLength();
         if (tokenLength != length)
         {
             return false; // Lengths differ, cannot match.

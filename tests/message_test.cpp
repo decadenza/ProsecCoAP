@@ -59,20 +59,20 @@ void testIntoResponseChoosesTypeFromRequestType(void)
     Coap::Message request(Coap::MessageType::NON, Coap::MessageCode::GET, 0x42);
     Coap::Message response;
 
-    TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, request.setToken(token, sizeof(token)));
+    TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, request.setToken(token, static_cast<uint8_t>(sizeof(token))));
     TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, response.intoResponse(request, Coap::MessageCode::CONTENT));
     TEST_ASSERT_EQUAL(Coap::MessageType::NON, response.getType());
     TEST_ASSERT_EQUAL(Coap::MessageCode::CONTENT, response.getCode());
     // request.getId(), response.getId() are generally different.
     // A collision is not a problem, because a NON response is not matched by id.
-    TEST_ASSERT_TRUE(response.matchesToken(token, sizeof(token)));
+    TEST_ASSERT_TRUE(response.matchesToken(token, static_cast<uint8_t>(sizeof(token))));
 
     request.setType(Coap::MessageType::CON);
     TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, response.intoResponse(request, Coap::MessageCode::CONTENT));
     TEST_ASSERT_EQUAL(Coap::MessageType::ACK, response.getType());
     TEST_ASSERT_EQUAL(Coap::MessageCode::CONTENT, response.getCode());
     TEST_ASSERT_EQUAL(request.getId(), response.getId()); // Must match.
-    TEST_ASSERT_TRUE(response.matchesToken(token, sizeof(token)));
+    TEST_ASSERT_TRUE(response.matchesToken(token, static_cast<uint8_t>(sizeof(token))));
 }
 
 void testSettersUpdateTypeCodeAndId(void)
@@ -94,12 +94,12 @@ void testSetTokenSetsAndOverwritesToken(void)
     const uint8_t tokenA[] = {0xAA, 0xBB, 0xCC, 0xDD};
     const uint8_t tokenB[] = {0x01, 0x02};
 
-    TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, message.setToken(tokenA, sizeof(tokenA)));
+    TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, message.setToken(tokenA, static_cast<uint8_t>(sizeof(tokenA))));
     TEST_ASSERT_EQUAL(sizeof(tokenA), message.getTokenLength());
     TEST_ASSERT_EQUAL(COAP_HEADER_SIZE + sizeof(tokenA), message.getLength());
     assertBytesEqual(tokenA, message.getToken(), sizeof(tokenA));
 
-    TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, message.setToken(tokenB, sizeof(tokenB)));
+    TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, message.setToken(tokenB, static_cast<uint8_t>(sizeof(tokenB))));
     TEST_ASSERT_EQUAL(sizeof(tokenB), message.getTokenLength());
     TEST_ASSERT_EQUAL(COAP_HEADER_SIZE + sizeof(tokenB), message.getLength());
     assertBytesEqual(tokenB, message.getToken(), sizeof(tokenB));
@@ -111,9 +111,9 @@ void testSetTokenRejectsTokensLongerThanSpecLimit(void)
     const uint8_t validToken[] = {0x10, 0x11};
     uint8_t tooLongToken[COAP_MAX_TOKEN_LENGTH + 1] = {0};
 
-    TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, message.setToken(validToken, sizeof(validToken)));
+    TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, message.setToken(validToken, static_cast<uint8_t>(sizeof(validToken))));
 
-    TEST_ASSERT_EQUAL(Coap::ErrorCode::INVALID_ARGUMENT, message.setToken(tooLongToken, sizeof(tooLongToken)));
+    TEST_ASSERT_EQUAL(Coap::ErrorCode::INVALID_ARGUMENT, message.setToken(tooLongToken, static_cast<uint8_t>(sizeof(tooLongToken))));
     // Expect the token to be the first one.
     TEST_ASSERT_EQUAL(sizeof(validToken), message.getTokenLength());
     assertBytesEqual(validToken, message.getToken(), sizeof(validToken));
@@ -125,13 +125,13 @@ void testSetTokenRejectsMalformedExistingTokenLength(void)
     const uint8_t originalToken[] = {0x10, 0x11};
     const uint8_t replacementToken[] = {0x22, 0x33};
 
-    TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, message.setToken(originalToken, sizeof(originalToken)));
+    TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, message.setToken(originalToken, static_cast<uint8_t>(sizeof(originalToken))));
 
     uint8_t *raw = const_cast<uint8_t *>(message.asRaw());
     raw[0] = (raw[0] & 0xF0) | 0x0F; // Deliberately corrupt the token length to an invalid value.
 
     // Expect a MALFORMED_MESSAGE error due to the corrupted token length.
-    TEST_ASSERT_EQUAL(Coap::ErrorCode::MALFORMED_MESSAGE, message.setToken(replacementToken, sizeof(replacementToken)));
+    TEST_ASSERT_EQUAL(Coap::ErrorCode::MALFORMED_MESSAGE, message.setToken(replacementToken, static_cast<uint8_t>(sizeof(replacementToken))));
     assertBytesEqual(originalToken, message.getToken(), sizeof(originalToken)); // The token should remain unchanged despite the malformed header.
 }
 
@@ -141,11 +141,11 @@ void testMatchesTokenRequiresMatchingContentAndLength(void)
     const uint8_t token[] = {0x44, 0x55, 0x66};
     const uint8_t differentToken[] = {0x44, 0x55, 0x67};
 
-    TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, message.setToken(token, sizeof(token)));
+    TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, message.setToken(token, static_cast<uint8_t>(sizeof(token))));
 
-    TEST_ASSERT_TRUE(message.matchesToken(token, sizeof(token)));
-    TEST_ASSERT_FALSE(message.matchesToken(differentToken, sizeof(differentToken)));
-    TEST_ASSERT_FALSE(message.matchesToken(token, sizeof(token) - 1));
+    TEST_ASSERT_TRUE(message.matchesToken(token, static_cast<uint8_t>(sizeof(token))));
+    TEST_ASSERT_FALSE(message.matchesToken(differentToken, static_cast<uint8_t>(sizeof(differentToken))));
+    TEST_ASSERT_FALSE(message.matchesToken(token, static_cast<uint8_t>(sizeof(token) - 1)));
 }
 
 void testAddOptionKeepsOptionsOrderedByNumber(void)

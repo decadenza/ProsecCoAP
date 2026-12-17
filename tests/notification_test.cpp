@@ -17,7 +17,7 @@ void testNotificationUsesObserverTokenAndObserveOption(void)
     Coap::Message notification(Coap::MessageType::NON, Coap::MessageCode::CONTENT, 0x01);
 
     TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, notification.intoNotification(observer));
-    TEST_ASSERT_TRUE(notification.matchesToken(token, sizeof(token)));
+    TEST_ASSERT_TRUE(notification.matchesToken(token, static_cast<uint8_t>(sizeof(token))));
 
     Coap::Option option;
     TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, notification.getOption(Coap::OptionNumber::OBSERVE, 0, option));
