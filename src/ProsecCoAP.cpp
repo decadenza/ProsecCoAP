@@ -172,6 +172,8 @@ namespace Coap
                     // ANCHOR This is a response message.
                     // As per specs, "A response is identified by the Code field in the CoAP header being
                     // set to a Response Code."
+                    // Empty messages (Code 0.00) are also considered responses, with the exception
+                    // of the empty CON (handled above).
 
                     // Match the response to an outstanding request in the retransmission queue, if present.
                     // This will match ACK or RST messages to their corresponding CON requests.
