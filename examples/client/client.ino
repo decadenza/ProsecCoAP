@@ -58,7 +58,7 @@ void loop()
 {
   // Build a GET request message to transmit.
   Coap::Message msg(Coap::MessageType::CON, Coap::MessageCode::GET); // Initialise a new CoAP confirmable message, as GET request.
-  msg.addPath("time");                                               // Set the URI path to "time".
+  msg.addUriPath("time");                                               // Set the URI path to "time".
   msg.addRandomToken(4);                                             // OPTIONAL: Add a random token of 4 bytes.
 
   coapNode.send(msg, destinationIp, COAP_DEFAULT_PORT);

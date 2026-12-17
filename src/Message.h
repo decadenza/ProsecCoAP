@@ -460,7 +460,7 @@ namespace Coap
          * @note Most options can appear at most once in a CoAP message. For such options, index 0 is sufficient to check for their presence and retrieve their value.
          * For options that can appear multiple times, increase the index to access each one, or use getOptionIterator() to iterate through all of them.
          *
-         * @see getPath() for a convenience method that retrieves all URI path and query options and concatenates them into a single string.
+         * @see getUriPath() for a convenience method that retrieves all URI path and query options and concatenates them into a single string.
          */
         ErrorCode getOption(OptionNumber number, uint16_t index, Option &option) const;
 
@@ -549,7 +549,10 @@ namespace Coap
          *
          * It follows section "Decomposing URIs into Options"
          * https://datatracker.ietf.org/doc/html/rfc7252#section-6.4
-         * to encode the path into the necessary Uri-Path and Uri-Query options.
+         * to encode the path into Uri-Path and Uri-Query options.
+         *
+         * Only Uri-Path and Uri-Query are added. This is not Location-Path (see @ref OptionNumber::LOCATION_PATH),
+         * which is used in responses. Use @ref addHost and @ref addPort to set the Uri-Host and Uri-Port options.
          *
          * @warning Existing Uri-Path and Uri-Query options are not removed before adding the new ones.
          *          In general, this method should be called only once per message, as multiple
@@ -565,7 +568,7 @@ namespace Coap
          *             255 bytes, as per specification.
          * @return An error code indicating success or failure.
          */
-        ErrorCode addPath(const char *path);
+        ErrorCode addUriPath(const char *path);
 
         /**
          * @brief Retrieve all the URI path and URI query options into a C string.
@@ -579,13 +582,13 @@ namespace Coap
          * Example usage:
          * @code{.cpp}
          * char path[100];
-         * if (msg.getPath(path, sizeof(path)) == Coap::ErrorCode::OK)
+         * if (msg.getUriPath(path, sizeof(path)) == Coap::ErrorCode::OK)
          * {
          *   Serial.println(path);
          * }
          * @endcode
          */
-        ErrorCode getPath(char *path, size_t capacity) const;
+        ErrorCode getUriPath(char *path, size_t capacity) const;
 
         /**
          * @brief Retrieve the value of a Uri-Query option by name.

@@ -27,7 +27,7 @@ OptionNumber	KEYWORD1
 add	KEYWORD2
 addHost	KEYWORD2
 addOption	KEYWORD2
-addPath	KEYWORD2
+addUriPath	KEYWORD2
 addPayload	KEYWORD2
 addPort	KEYWORD2
 addRandomToken	KEYWORD2

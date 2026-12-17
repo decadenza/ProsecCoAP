@@ -225,10 +225,10 @@ void testAddPathAndGetPathRoundtrip(void)
     char insufficientPath[10];
     char path[64];
 
-    TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, message.addPath("/sensors/temp?unit=celsius&scale=metric"));
+    TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, message.addUriPath("/sensors/temp?unit=celsius&scale=metric"));
     TEST_ASSERT_EQUAL(Coap::ErrorCode::BUFFER_TOO_SMALL,
-                      message.getPath(insufficientPath, sizeof(insufficientPath)));
-    TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, message.getPath(path, sizeof(path)));
+                      message.getUriPath(insufficientPath, sizeof(insufficientPath)));
+    TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, message.getUriPath(path, sizeof(path)));
     TEST_ASSERT_EQUAL_STRING("/sensors/temp?unit=celsius&scale=metric", path);
 }
 
@@ -236,7 +236,7 @@ void testAddPathRejectsInvalidQuerySeparatorPosition(void)
 {
     Coap::Message message;
 
-    TEST_ASSERT_EQUAL(Coap::ErrorCode::INVALID_ARGUMENT, message.addPath("/sensors/temp&unit=celsius"));
+    TEST_ASSERT_EQUAL(Coap::ErrorCode::INVALID_ARGUMENT, message.addUriPath("/sensors/temp&unit=celsius"));
 }
 
 void testGetQuery(void)
@@ -303,7 +303,7 @@ void testUriRegistryFindMatchesSecondRegisteredPath(void)
 
     TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, registry.add("a/b", handlerA));
     TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, registry.add("c/d", handlerB));
-    TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, message.addPath("c/d"));
+    TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, message.addUriPath("c/d"));
 
     TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, registry.find(message, callback));
     TEST_ASSERT_TRUE(callback == handlerB);

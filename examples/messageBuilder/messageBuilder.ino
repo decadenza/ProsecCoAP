@@ -60,8 +60,8 @@ void loop()
     Serial.println((int8_t)err);
   }
 
-  // Add Uri-Path options using the helper method.
-  err = msg.addPath("sensors/temp");
+  // Add Uri-Path and Uri-Query options using the helper method.
+  err = msg.addUriPath("sensors/temp?id=1");
   if (err != Coap::ErrorCode::OK)
   {
     Serial.print("Error while adding option: ");

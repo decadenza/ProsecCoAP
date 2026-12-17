@@ -653,7 +653,7 @@ namespace Coap
         return this->addOption(OptionNumber::URI_PORT, portBigEndian + (2 - length), length);
     }
 
-    ErrorCode Message::addPath(const char *path)
+    ErrorCode Message::addUriPath(const char *path)
     {
         if (path == nullptr || path[0] == '\0')
         {
@@ -1071,7 +1071,7 @@ namespace Coap
         return this->addOption(OptionNumber::MAX_AGE, ageBytes + (4 - length), length);
     }
 
-    ErrorCode Message::getPath(char *path, size_t capacity) const
+    ErrorCode Message::getUriPath(char *path, size_t capacity) const
     {
         if (path == nullptr || capacity == 0)
         {
