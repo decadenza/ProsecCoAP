@@ -48,7 +48,6 @@ isObserveDeregister	KEYWORD2
 isObserveRegister	KEYWORD2
 length	KEYWORD2
 loop	KEYWORD2
-removeOption	KEYWORD2
 send	KEYWORD2
 serve	KEYWORD2
 setCode	KEYWORD2
