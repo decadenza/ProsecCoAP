@@ -320,5 +320,5 @@ int main()
 }
 
 #include "../src/detail/Detail.cpp"
-#include "../src/Observers.cpp"
-#include "../src/ProsecCoAP.cpp"
+#include "../src/Observer.cpp"
+#include "../src/Message.cpp"

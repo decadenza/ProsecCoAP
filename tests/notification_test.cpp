@@ -1,5 +1,4 @@
 #include "unity/src/unity.h"
-#include <string.h>
 
 #include "../src/ProsecCoAP.h"
 
@@ -76,5 +75,5 @@ int main(void)
 }
 
 #include "../src/detail/Detail.cpp"
-#include "../src/Observers.cpp"
-#include "../src/ProsecCoAP.cpp"
+#include "../src/Observer.cpp"
+#include "../src/Message.cpp"

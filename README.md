@@ -71,7 +71,7 @@ void myCallback(Coap::Message &message, IPAddress ip, uint16_t port)
     Coap::Message response;
     response.intoResponse(message, Coap::MessageCode::CONTENT);
     response.addPayload((const uint8_t *)("42"), 2, Coap::ContentFormat::TEXT_PLAIN);
-    coapNode.sendMessage(response, ip, port);
+    coapNode.send(response, ip, port);
   }
 }
 ```

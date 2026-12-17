@@ -117,7 +117,7 @@ void callbackLight(Coap::Message &message, IPAddress ip, uint16_t port)
     // Send a response to a PUT requests.
     Coap::Message response;
     response.intoResponse(message, Coap::MessageCode::CHANGED);
-    coapNode.sendMessage(response, ip, port);
+    coapNode.send(response, ip, port);
   }
   else if (message.getCode() == Coap::MessageCode::GET)
   {
@@ -125,7 +125,7 @@ void callbackLight(Coap::Message &message, IPAddress ip, uint16_t port)
     Coap::Message response;
     response.intoResponse(message, Coap::MessageCode::CONTENT);
     response.addPayload((const uint8_t *)(LED_STATUS ? "1" : "0"), 1, Coap::ContentFormat::TEXT_PLAIN);
-    coapNode.sendMessage(response, ip, port);
+    coapNode.send(response, ip, port);
   }
 
   // NOTE: If you cannot reply immediately, the protocol allows to:

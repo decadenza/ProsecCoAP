@@ -61,7 +61,7 @@ void loop()
   msg.addPath("time");                                               // Set the URI path to "time".
   msg.addRandomToken(4);                                             // OPTIONAL: Add a random token of 4 bytes.
 
-  coapNode.sendMessage(msg, destinationIp, COAP_DEFAULT_PORT);
+  coapNode.send(msg, destinationIp, COAP_DEFAULT_PORT);
   Serial.print("[Request] id=");
   Serial.println(msg.getId(), HEX);
 

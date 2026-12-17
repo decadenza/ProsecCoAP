@@ -1,6 +1,5 @@
 /**
- * @file Observers.h
- *
+ * @file Observer.h
  * @brief Manage observers for the observe mechanism of CoAP.
  *
  * It extends ProsecCoAP library with helpers structures to support the Observe mechanism as per RFC 7641.

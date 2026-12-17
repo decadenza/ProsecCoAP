@@ -1,7 +1,7 @@
 #include "unity/src/unity.h"
 #include <string.h>
 
-#include "../src/Observers.h"
+#include "../src/Observer.h"
 
 void setUp(void)
 {
@@ -79,4 +79,4 @@ int main(void)
     return UNITY_END();
 }
 
-#include "../src/Observers.cpp"
+#include "../src/Observer.cpp"
