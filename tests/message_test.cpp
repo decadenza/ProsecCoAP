@@ -253,11 +253,11 @@ void testGetQuery(void)
     TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, message.addOption(Coap::OptionNumber::URI_QUERY, queryC, sizeof(queryC)));
 
     TEST_ASSERT_EQUAL(Coap::ErrorCode::BUFFER_TOO_SMALL,
-                      message.getQuery("unit", insufficientValue, sizeof(insufficientValue)));
+                      message.getUriQuery("unit", insufficientValue, sizeof(insufficientValue)));
     TEST_ASSERT_EQUAL(Coap::ErrorCode::OK,
-                      message.getQuery("unit", value, sizeof(value)));
+                      message.getUriQuery("unit", value, sizeof(value)));
     TEST_ASSERT_EQUAL_STRING("celsius", value);
-    TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, message.getQuery("", value, sizeof(value)));
+    TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, message.getUriQuery("", value, sizeof(value)));
     TEST_ASSERT_EQUAL_STRING("kelvin", value);
 }
 
@@ -268,11 +268,11 @@ void testGetQueryNotFoundBeforeLaterOption(void)
     char value[16];
 
     TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, message.addOption(Coap::OptionNumber::ACCEPT, nullptr, 0));
-    TEST_ASSERT_EQUAL(Coap::ErrorCode::NOT_FOUND, message.getQuery("interval", value, sizeof(value)));
+    TEST_ASSERT_EQUAL(Coap::ErrorCode::NOT_FOUND, message.getUriQuery("interval", value, sizeof(value)));
 
     TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, message.addOption(Coap::OptionNumber::URI_QUERY, query, sizeof(query)));
-    TEST_ASSERT_EQUAL(Coap::ErrorCode::NOT_FOUND, message.getQuery("interval", value, sizeof(value)));
-    TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, message.getQuery("unit", value, sizeof(value)));
+    TEST_ASSERT_EQUAL(Coap::ErrorCode::NOT_FOUND, message.getUriQuery("interval", value, sizeof(value)));
+    TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, message.getUriQuery("unit", value, sizeof(value)));
     TEST_ASSERT_EQUAL_STRING("c", value);
 }
 
