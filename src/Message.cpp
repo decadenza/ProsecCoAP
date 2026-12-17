@@ -591,17 +591,22 @@ namespace Coap
         return OptionIterator(*this);
     }
 
-    ErrorCode Message::getOption(OptionNumber number, Option &option) const
+    ErrorCode Message::getOption(OptionNumber number, uint16_t index, Option &option) const
     {
         OptionIterator it = this->getOptionIterator();
         Option opt;
         ErrorCode err = ErrorCode::NOT_FOUND;
+        uint16_t matchIndex = 0;
         while ((err = it.next(opt)) == ErrorCode::OK)
         {
             if (opt.number == number)
             {
-                option = opt; // Found the option, return it by reference.
-                return ErrorCode::OK;
+                if (matchIndex == index)
+                {
+                    option = opt; // Found the option at the requested index, return it by reference.
+                    return ErrorCode::OK;
+                }
+                ++matchIndex;
             }
             else if (opt.number > number)
             {
@@ -610,6 +615,11 @@ namespace Coap
             }
         }
         return err;
+    }
+
+    ErrorCode Message::getFirstOption(OptionNumber number, Option &option) const
+    {
+        return this->getOption(number, 0, option);
     }
 
     ErrorCode Message::addHost(IPAddress ip)

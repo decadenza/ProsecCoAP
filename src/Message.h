@@ -447,23 +447,33 @@ namespace Coap
         OptionIterator getOptionIterator() const;
 
         /**
-         * @brief Return the first occurrence of the specified option.
+         * @brief Return the option with the specified number at the given index.
          *
          * @param number The option number to search for.
+         * @param index Zero-based index among the options with the same number. Index 0 selects the first one.
          * @param[out] option The output parameter to store the option if found.
          * @return Returns @ref ErrorCode::OK if the option is found and stored in the output parameter,
-         *         @ref ErrorCode::NOT_FOUND if the option is not found, or other error codes in case of failure.
+         *         @ref ErrorCode::NOT_FOUND if there is no option with that number at the given index, or other error codes in case of failure.
          *
-         * @see getOptionIterator() for a more efficient way to iterate through all the options.
+         * @see getOptionIterator() for a more efficient way to iterate through multiple options.
          *
-         * @note Most options can appear at most once in a CoAP message. For such options, this method
-         * is sufficient to check for their presence and retrieve their value.
-         * For options that can appear multiple times, this method only retrieves the first occurrence.
-         * In such cases, it is recommended to use getOptionIterator() to iterate through all occurrences of the option.
+         * @note Most options can appear at most once in a CoAP message. For such options, index 0 is sufficient to check for their presence and retrieve their value.
+         * For options that can appear multiple times, increase the index to access each one, or use getOptionIterator() to iterate through all of them.
          *
          * @see getPath() for a convenience method that retrieves all URI path and query options and concatenates them into a single string.
          */
-        ErrorCode getOption(OptionNumber number, Option &option) const;
+        ErrorCode getOption(OptionNumber number, uint16_t index, Option &option) const;
+
+        /**
+         * @brief Return the first occurrence of the specified option.
+         *
+         * Shorthand for getOption(number, 0, option).
+         *
+         * @param number The option number to search for.
+         * @param[out] option The output parameter to store the option if found.
+         * @return See getOption().
+         */
+        ErrorCode getFirstOption(OptionNumber number, Option &option) const;
 
         /**
          * @brief Add an option to the message.

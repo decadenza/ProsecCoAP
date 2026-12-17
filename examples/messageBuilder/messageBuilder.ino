@@ -107,9 +107,42 @@ void loop()
 
   // SECTION - Reading the message content.
 
+  // Read a specific option by number. Uri-Path can appear multiple times, so the index selects which one.
+  Coap::Option opt;
+  err = msg.getFirstOption(Coap::OptionNumber::URI_PATH, opt); // Same as msg.getOption(Coap::OptionNumber::URI_PATH, 0, opt).
+  if (err == Coap::ErrorCode::OK)
+  {
+    Serial.print("First Uri-Path, length: ");
+    Serial.print(opt.length);
+    Serial.print(", value: ");
+    Serial.write(opt.value, opt.length);
+    Serial.println();
+  }
+  else
+  {
+    Serial.print("Error while reading first Uri-Path: ");
+    Serial.println((int8_t)err);
+  }
+
+  err = msg.getOption(Coap::OptionNumber::URI_PATH, 1, opt); // Second Uri-Path.
+  if (err == Coap::ErrorCode::OK)
+  {
+    Serial.print("Second Uri-Path, length: ");
+    Serial.print(opt.length);
+    Serial.print(", value: ");
+    Serial.write(opt.value, opt.length);
+    Serial.println();
+  }
+  else
+  {
+    Serial.print("Error while reading second Uri-Path: ");
+    Serial.println((int8_t)err);
+  }
+
+  // SECTION: ADVANCED: Iterate over all the options in the message, regardless of their number.
+  // Prefer getOption() and getFirstOption() for single lookups.
   // Read the current options from the message using an iterator.
   Coap::OptionIterator optIterator = msg.getOptionIterator();
-  Coap::Option opt;
   while ((err = optIterator.next(opt)) == Coap::ErrorCode::OK)
   {
     Serial.print("Found option: ");
@@ -132,6 +165,7 @@ void loop()
     Serial.println((int8_t)err);
   }
   // Else, a NOT_FOUND error means that we correctly reached the end of the options.
+  // !SECTION
 
   // Read the payload from the message.
   const uint8_t *payload;

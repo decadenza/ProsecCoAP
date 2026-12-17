@@ -20,7 +20,7 @@ void testNotificationUsesObserverTokenAndObserveOption(void)
     TEST_ASSERT_TRUE(notification.matchesToken(token, sizeof(token)));
 
     Coap::Option option;
-    TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, notification.getOption(Coap::OptionNumber::OBSERVE, option));
+    TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, notification.getOption(Coap::OptionNumber::OBSERVE, 0, option));
 }
 
 void testSecondNotificationHasLargerSequentialNumber(void)
@@ -34,8 +34,8 @@ void testSecondNotificationHasLargerSequentialNumber(void)
     TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, second.intoNotification(observer));
 
     Coap::Option firstOption, secondOption;
-    TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, first.getOption(Coap::OptionNumber::OBSERVE, firstOption));
-    TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, second.getOption(Coap::OptionNumber::OBSERVE, secondOption));
+    TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, first.getOption(Coap::OptionNumber::OBSERVE, 0, firstOption));
+    TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, second.getOption(Coap::OptionNumber::OBSERVE, 0, secondOption));
 
     // Early values fit in a single byte.
     TEST_ASSERT_EQUAL(1, firstOption.length);
@@ -55,9 +55,9 @@ void testSequentialNumbersAreIndependentPerObserver(void)
     TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, b1.intoNotification(observerB));
 
     Coap::Option a1Option, a2Option, b1Option;
-    TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, a1.getOption(Coap::OptionNumber::OBSERVE, a1Option));
-    TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, a2.getOption(Coap::OptionNumber::OBSERVE, a2Option));
-    TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, b1.getOption(Coap::OptionNumber::OBSERVE, b1Option));
+    TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, a1.getOption(Coap::OptionNumber::OBSERVE, 0, a1Option));
+    TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, a2.getOption(Coap::OptionNumber::OBSERVE, 0, a2Option));
+    TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, b1.getOption(Coap::OptionNumber::OBSERVE, 0, b1Option));
 
     TEST_ASSERT_EQUAL(a1Option.value[0], b1Option.value[0]);
     TEST_ASSERT_TRUE(a2Option.value[0] > b1Option.value[0]);

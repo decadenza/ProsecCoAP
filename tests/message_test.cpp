@@ -183,8 +183,24 @@ void testAddOptionRejectsDuplicateSingleInstanceOption(void)
                       message.addOption(Coap::OptionNumber::CONTENT_FORMAT, formatB, sizeof(formatB)));
 
     Coap::Option option;
-    TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, message.getOption(Coap::OptionNumber::CONTENT_FORMAT, option));
+    TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, message.getOption(Coap::OptionNumber::CONTENT_FORMAT, 0, option));
     assertOptionValue(option, formatA, sizeof(formatA));
+}
+
+void testGetOptionByIndexReturnsOptionAtIndex(void)
+{
+    Coap::Message message;
+    TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, message.addOption(Coap::OptionNumber::URI_PATH, (const uint8_t *)"a", 1));
+    TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, message.addOption(Coap::OptionNumber::URI_PATH, (const uint8_t *)"b", 1));
+
+    Coap::Option option;
+    TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, message.getFirstOption(Coap::OptionNumber::URI_PATH, option));
+    assertOptionValue(option, (const uint8_t *)"a", 1);
+    TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, message.getOption(Coap::OptionNumber::URI_PATH, 0, option));
+    assertOptionValue(option, (const uint8_t *)"a", 1);
+    TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, message.getOption(Coap::OptionNumber::URI_PATH, 1, option));
+    assertOptionValue(option, (const uint8_t *)"b", 1);
+    TEST_ASSERT_EQUAL(Coap::ErrorCode::NOT_FOUND, message.getOption(Coap::OptionNumber::URI_PATH, 2, option));
 }
 
 void testAddPayloadRoundtripAndRejectsSecondPayload(void)
@@ -308,6 +324,7 @@ int main()
     RUN_TEST(testAddOptionKeepsOptionsOrderedByNumber);
     RUN_TEST(testAddOptionRejectsDuplicateSingleInstanceOption);
     RUN_TEST(testAddPayloadRoundtripAndRejectsSecondPayload);
+    RUN_TEST(testGetOptionByIndexReturnsOptionAtIndex);
     RUN_TEST(testAddPathAndGetPathRoundtrip);
     RUN_TEST(testAddPathRejectsInvalidQuerySeparatorPosition);
     RUN_TEST(testGetQuery);
