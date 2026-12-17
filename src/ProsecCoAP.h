@@ -1,8 +1,11 @@
 /**
  * @file ProsecCoAP.h
  * @brief Main header file for the ProsecCoAP library.
+ * @author Pasquale Lafiosca
+ * @copyright This software is released under the MIT License. Refer to LICENSE.txt for licensing information.
  *
- * Refer to LICENSE.txt for licensing information.
+ * ProsecCoAP is the Arduino implementation of the CoAP protocol.
+ * Refer to README.md for details.
  */
 #pragma once
 
