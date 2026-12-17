@@ -610,13 +610,13 @@ namespace Coap
          * @code{.cpp}
          * // For a message with the query "unit=celsius":
          * char value[16];
-         * if (msg.getQuery("unit", value, sizeof(value)) == Coap::ErrorCode::OK)
+         * if (msg.getUriQuery("unit", value, sizeof(value)) == Coap::ErrorCode::OK)
          * {
          *   Serial.println(value); // Prints "celsius".
          * }
          * @endcode
          */
-        ErrorCode getQuery(const char *name, char *out, size_t capacity) const;
+        ErrorCode getUriQuery(const char *name, char *out, size_t capacity) const;
 
         /**
          * @brief Get the payload from the message.

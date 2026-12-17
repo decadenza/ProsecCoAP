@@ -1137,7 +1137,7 @@ namespace Coap
         return err == ErrorCode::NOT_FOUND ? ErrorCode::OK : err;
     }
 
-    ErrorCode Message::getQuery(const char *name, char *out, size_t capacity) const
+    ErrorCode Message::getUriQuery(const char *name, char *out, size_t capacity) const
     {
         if (name == nullptr || out == nullptr || capacity == 0)
         {
