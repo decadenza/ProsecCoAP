@@ -187,10 +187,12 @@ namespace Coap
     }
 
     /**
-     * @brief The CoAP node that runs on this device.
+     * @brief The CoAP node that runs on a device.
      *
      * It uses an underlying UDP instance for communication.
-     * It provides methods to send and receive CoAP messages, @see Message.
+     * It provides methods to send and receive CoAP messages.
+     *
+     * @see Message
      */
     class Node
     {
