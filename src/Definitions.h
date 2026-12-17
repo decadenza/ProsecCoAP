@@ -178,7 +178,13 @@ namespace Coap
      *
      * The code is defined in Section 3 of RFC 7252 as an 8-bit unsigned integer,
      * split into a 3-bit class (most significant bits) and a 5-bit detail (least significant bits).
-     * The class 0 indicates a request, classes 2.xx, 4.xx, and 5.xx indicate responses.
+     *
+     * 0.00 Indicates an empty message (not a request, not a response).
+     * 0.01-0.31 Indicates a request.
+     * 2.00-5.31 Indicates a response, where:
+     * - 2.xx indicates success.
+     * - 4.xx indicates client error.
+     * - 5.xx indicates server error.
      *
      * The list of allowed codes is specified in the CoAP MessageCode Registries
      * (https://datatracker.ietf.org/doc/html/rfc7252#section-12.1).
