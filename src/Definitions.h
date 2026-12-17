@@ -122,7 +122,7 @@
  *
  * CoAP version as per RFC 7252.
  */
-constexpr uint8_t COAP_VERSION = 0x01;
+constexpr uint8_t COAP_VERSION = 1;
 /**
  * @brief The size of the CoAP header in bytes.
  */

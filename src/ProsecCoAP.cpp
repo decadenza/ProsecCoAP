@@ -5,7 +5,7 @@
 namespace Coap
 {
 
-        void Detail::RetransmissionEntry::set(Coap::Message message, IPAddress ip, uint16_t port)
+    void Detail::RetransmissionEntry::set(Coap::Message message, IPAddress ip, uint16_t port)
     {
         this->message = message;
         this->attempts = 0; // Mark as valid entry.
@@ -124,6 +124,13 @@ namespace Coap
             // fromUdp() returns ErrorCode::OK while there are incoming messages.
             while ((err = Message::fromUdp(this->_udp, incomingMessage)) == ErrorCode::OK)
             {
+                // Ignore messages that do not match the version.
+                // https://datatracker.ietf.org/doc/html/rfc7252#section-3
+                if (incomingMessage.getVersion() != COAP_VERSION)
+                {
+                    continue; // Ignore the message.
+                }
+
                 // Process the incoming message.
                 MessageCode code = incomingMessage.getCode();
 
