@@ -115,9 +115,10 @@ Published documentation points to latest `main`.
 ### Building the documentation locally
 To manually build documentation in your current working directory, run:
 ```
-doxygen
+make doc
 ```
 The documentation will be accessible from `./html/index.html`.
+You may also run `make doc-open` to open it in your browser.
 
 ## Credits
 This library was inspired by [CoAP-simple-library](https://github.com/hirotakaster/CoAP-simple-library). Credits for the original code go to the original contributors.
