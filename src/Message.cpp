@@ -712,6 +712,46 @@ namespace Coap
         };
     }
 
+    ErrorCode Message::addUriQuery(const char *name, const char *value)
+    {
+        if (name == nullptr)
+        {
+            return ErrorCode::INVALID_ARGUMENT;
+        }
+        // Check for total length, including "=" and no null terminators.
+        // Query parameter may be `name` or `name=value`.
+        size_t nameLength = strlen(name);
+        if (nameLength > 255)
+        {
+            return ErrorCode::INVALID_ARGUMENT;
+        }
+        char buffer[255];
+        memcpy(buffer, name, nameLength);
+
+        if (value != nullptr)
+        {
+            size_t valueLength = strlen(value);
+
+            // There is a value to append after `=`.
+            // Account for it and avoid underflow.
+            if (nameLength >= 255 || valueLength + 1 > 255 - nameLength)
+            {
+                return ErrorCode::INVALID_ARGUMENT;
+            }
+            buffer[nameLength] = '=';
+            memcpy(buffer + nameLength + 1, value, valueLength);
+            // Name and value.
+            return this->addOption(OptionNumber::URI_QUERY,
+                                   reinterpret_cast<const uint8_t *>(buffer),
+                                   nameLength + 1 + valueLength);
+        }
+
+        // Name only.
+        return this->addOption(OptionNumber::URI_QUERY,
+                               reinterpret_cast<const uint8_t *>(buffer),
+                               nameLength);
+    }
+
     ErrorCode OptionIterator::next(Option &option)
     {
         // There are no more options if, either:

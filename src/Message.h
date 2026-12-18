@@ -597,6 +597,27 @@ namespace Coap
         ErrorCode getUriPath(char *path, size_t capacity) const;
 
         /**
+         * @brief Add one Uri-Query option as `name=value`.
+         *
+         * @param name Name of the query parameter to be added. Null terminated.
+         * @param value Value of the query parameter. Null terminated. If `nullptr`,
+         * it will be ignored and no `=` character will be added.
+         *
+         * The full `name=value` component cannot exceed 255 characters, as per specifications.
+         *
+         * @code{.cpp}
+         * msg.addUriQuery("name", "value"); // Produces `name=value`.
+         * msg.addUriQuery("name", ""); // Produces `name=`.
+         * msg.addUriQuery("name", nullptr); // Produces `name`.
+         * msg.addUriQuery("", "value"); // Produces `=value`.
+         * msg.addUriQuery(nullptr, "value"); // ErrorCode::INVALID_ARGUMENT!
+         * @endcode
+         *
+         * @see addOption() for the general method to add an option.
+         */
+        ErrorCode addUriQuery(const char *name, const char *value);
+
+        /**
          * @brief Retrieve the value of a Uri-Query option by name.
          *
          * As per RFC 7252 Section 6.4/6.5, a query segment is encoded as a Uri-Query option

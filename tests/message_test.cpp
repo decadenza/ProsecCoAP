@@ -245,6 +245,27 @@ void testAddPathRejectsInvalidUriPath(void)
     TEST_ASSERT_EQUAL(Coap::ErrorCode::INVALID_ARGUMENT, message.addUriPath("/sensors/temp&unit=celsius"));
 }
 
+void testAddUriQueryEncodesBareEmptyAndNonEmptyValues(void)
+{
+    Coap::Message message;
+    char value[16];
+
+    TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, message.addUriQuery("flag", nullptr));
+    TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, message.addUriQuery("name", ""));
+    TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, message.addUriQuery("unit", "celsius"));
+
+    TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, message.getUriQuery("flag", value, sizeof(value)));
+    TEST_ASSERT_EQUAL_STRING("", value);
+    TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, message.getUriQuery("name", value, sizeof(value)));
+    TEST_ASSERT_EQUAL_STRING("", value);
+    TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, message.getUriQuery("unit", value, sizeof(value)));
+    TEST_ASSERT_EQUAL_STRING("celsius", value);
+
+    // Edge cases.
+    TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, message.addUriQuery("", nullptr));
+    TEST_ASSERT_NOT_EQUAL(Coap::ErrorCode::OK, message.addUriQuery(nullptr, nullptr));
+}
+
 void testGetQuery(void)
 {
     Coap::Message message;
@@ -333,6 +354,7 @@ int main()
     RUN_TEST(testGetOptionByIndexReturnsOptionAtIndex);
     RUN_TEST(testAddPathAndGetPathRoundtrip);
     RUN_TEST(testAddPathRejectsInvalidUriPath);
+    RUN_TEST(testAddUriQueryEncodesBareEmptyAndNonEmptyValues);
     RUN_TEST(testGetQuery);
     RUN_TEST(testGetQueryNotFoundBeforeLaterOption);
     RUN_TEST(testGetMaxAgeReturnsDefaultWhenOptionAbsent);
