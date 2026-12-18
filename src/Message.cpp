@@ -734,7 +734,7 @@ namespace Coap
 
             // There is a value to append after `=`.
             // Account for it and avoid underflow.
-            if (nameLength >= 255 || valueLength + 1 > 255 - nameLength)
+            if (nameLength >= 255 || valueLength > 254 - nameLength)
             {
                 return ErrorCode::INVALID_ARGUMENT;
             }

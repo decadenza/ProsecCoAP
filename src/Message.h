@@ -624,14 +624,16 @@ namespace Coap
          * with the form `name=value` or, like in HTTP, just `name` when there is no associated value.
          *
          * @param name The null-terminated query parameter name to search for.
-         * @param[out] out The buffer where the value associated with @p name is stored.
-         *                 It is left empty if the query has no `=value` part, for example a bare `flag` query,
-         *                 which still returns @ref ErrorCode::OK.
+         * @param[out] out The buffer where the value associated with @p name will be stored, if present.
+         *                 It is left empty if the query has no `value` part, for example a bare `flag` query.
          * @param capacity The size of @p out, including space for the null terminator.
-         * @return @ref ErrorCode::OK if a Uri-Query option matching @p name is found,
+         *
+         *  @return @ref ErrorCode::OK if a Uri-Query option matching @p name is found (even if it has empty `value`),
          *         @ref ErrorCode::NOT_FOUND otherwise. It returns @ref ErrorCode::INVALID_ARGUMENT
          *         if an input pointer is null, and @ref ErrorCode::BUFFER_TOO_SMALL
          *         if the value does not fit in @p out.
+         *         If multiple Uri-Query options with the same name are present, the first one is returned.
+         *
          *
          * Example usage:
          * @code{.cpp}
