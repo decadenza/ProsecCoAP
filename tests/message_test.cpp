@@ -225,17 +225,23 @@ void testAddPathAndGetPathRoundtrip(void)
     char insufficientPath[10];
     char path[64];
 
-    TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, message.addUriPath("/sensors/temp?unit=celsius&scale=metric"));
+    // Initial message as no Uri-Path.
+    TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, message.getUriPath(path, sizeof(path)));
+    TEST_ASSERT_EQUAL_STRING("/", path);
+
+    TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, message.addUriPath("/sensors/temp/living-room"));
     TEST_ASSERT_EQUAL(Coap::ErrorCode::BUFFER_TOO_SMALL,
                       message.getUriPath(insufficientPath, sizeof(insufficientPath)));
     TEST_ASSERT_EQUAL(Coap::ErrorCode::OK, message.getUriPath(path, sizeof(path)));
-    TEST_ASSERT_EQUAL_STRING("/sensors/temp?unit=celsius&scale=metric", path);
+    TEST_ASSERT_EQUAL_STRING("/sensors/temp/living-room", path);
 }
 
-void testAddPathRejectsInvalidQuerySeparatorPosition(void)
+void testAddPathRejectsInvalidUriPath(void)
 {
     Coap::Message message;
 
+    TEST_ASSERT_EQUAL(Coap::ErrorCode::INVALID_ARGUMENT, message.addUriPath("/sensors/temp?v"));
+    TEST_ASSERT_EQUAL(Coap::ErrorCode::INVALID_ARGUMENT, message.addUriPath("/sensors/temp?v=1"));
     TEST_ASSERT_EQUAL(Coap::ErrorCode::INVALID_ARGUMENT, message.addUriPath("/sensors/temp&unit=celsius"));
 }
 
@@ -326,7 +332,7 @@ int main()
     RUN_TEST(testAddPayloadRoundtripAndRejectsSecondPayload);
     RUN_TEST(testGetOptionByIndexReturnsOptionAtIndex);
     RUN_TEST(testAddPathAndGetPathRoundtrip);
-    RUN_TEST(testAddPathRejectsInvalidQuerySeparatorPosition);
+    RUN_TEST(testAddPathRejectsInvalidUriPath);
     RUN_TEST(testGetQuery);
     RUN_TEST(testGetQueryNotFoundBeforeLaterOption);
     RUN_TEST(testGetMaxAgeReturnsDefaultWhenOptionAbsent);

@@ -461,7 +461,8 @@ namespace Coap
          * @note Most options can appear at most once in a CoAP message. For such options, index 0 is sufficient to check for their presence and retrieve their value.
          * For options that can appear multiple times, increase the index to access each one, or use getOptionIterator() to iterate through all of them.
          *
-         * @see getUriPath() for a convenience method that retrieves all URI path and query options and concatenates them into a single string.
+         * @see getUriPath() for a convenience method that retrieves all URI path and concatenates them into a single string.
+         * @see getUriQuery() for a convenience method that retrieves query parameters and their values.
          */
         ErrorCode getOption(OptionNumber number, uint16_t index, Option &option) const;
 
@@ -546,34 +547,37 @@ namespace Coap
         ErrorCode addPort(uint16_t port);
 
         /**
-         * @brief Add the URI path and query to the message.
+         * @brief Add the URI path to the message.
          *
          * It follows section "Decomposing URIs into Options"
          * https://datatracker.ietf.org/doc/html/rfc7252#section-6.4
          * to encode the path into Uri-Path and Uri-Query options.
          *
-         * Only Uri-Path and Uri-Query are added. This is not Location-Path (see @ref OptionNumber::LOCATION_PATH),
-         * which is used in responses. Use @ref addHost and @ref addPort to set the Uri-Host and Uri-Port options.
+         * Only Uri-Path are added. Use @ref addHost and @ref addPort to set the Uri-Host and Uri-Port options.
          *
-         * @warning Existing Uri-Path and Uri-Query options are not removed before adding the new ones.
-         *          In general, this method should be called only once per message, as multiple
-         *          calls may result in a malformed message.
+         * @warning Existing Uri-Path options will be left untouched. The new options will be appended.
+         *          Multiple unordered calls may result in an unwanted full URI.
          *
-         * @param path The URI path + query associated with the recipient, null terminated.
+         * @param path The full URI path string associated with the recipient, null terminated.
          *             Initial and trailing slashes are ignored. Valid examples are:
          *             ``
          *             sensors/temp
-         *             /sensors/temp?unit=celsius
+         *             /sensors/temp
+         *             /sensors/temp/
          *             ```
-         *             Individual Uri-Path and Uri-Query segments cannot exceed
+         *             Individual Uri-Path segments cannot exceed
          *             255 bytes, as per specification.
          * @return An error code indicating success or failure.
+         *
+         * @note This is not Location-Path (see @ref OptionNumber::LOCATION_PATH),
+         * which is used in responses.
          */
         ErrorCode addUriPath(const char *path);
 
         /**
-         * @brief Retrieve all the URI path and URI query options into a C string.
-         * @param[out] path The buffer where the path (and query) will be stored.
+         * @brief Retrieve all the URI path options concatenated into a string.
+         * @param[out] path The buffer where the URI path will be stored.
+         *             The path will start with "/" and have no trailing slash.
          * @param capacity The size of @p path, including space for the null terminator.
          * @return An error code indicating success or failure.
          *         It returns @ref ErrorCode::INVALID_ARGUMENT if @p path is null or
@@ -583,9 +587,10 @@ namespace Coap
          * Example usage:
          * @code{.cpp}
          * char path[100];
+         * msg.addUriPath("/sensors/temp/living-room");
          * if (msg.getUriPath(path, sizeof(path)) == Coap::ErrorCode::OK)
          * {
-         *   Serial.println(path);
+         *   Serial.println(path); // Prints "/sensors/temp/living-room"
          * }
          * @endcode
          */

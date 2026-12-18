@@ -662,7 +662,6 @@ namespace Coap
             // it makes little sense to do so.
             return ErrorCode::INVALID_ARGUMENT;
         }
-        bool hasQuery = false;
         size_t i = 0;
 
         // Iterate through the whole path string, splitting on '/', '?' and '&'.
@@ -679,23 +678,10 @@ namespace Coap
                 i++;
                 continue;
             }
-            if (path[i] == '?')
+            if (path[i] == '?' || path[i] == '&')
             {
-                // Start of query part. Skip the '?' and continue.
-                hasQuery = true;
-                i++;
-                continue;
-            }
-            if (path[i] == '&')
-            {
-                if (!hasQuery)
-                {
-                    // '&' is only valid within the query part.
-                    return ErrorCode::INVALID_ARGUMENT;
-                }
-                // Else we are in the query part, so skip the '&' and continue.
-                i++;
-                continue;
+                // Uri Query are not handled.
+                return ErrorCode::INVALID_ARGUMENT;
             }
             size_t segmentStart = i; // First character of the current segment that is not '/', '?' or '&'.
             // Find the end of the current segment.
@@ -712,9 +698,8 @@ namespace Coap
                     // Refer to https://datatracker.ietf.org/doc/html/rfc7252#section-5.10
                     return ErrorCode::INVALID_ARGUMENT;
                 }
-                // Add the segment as Uri-Path or Uri-Query option.
-                OptionNumber optionNumber = hasQuery ? OptionNumber::URI_QUERY : OptionNumber::URI_PATH;
-                ErrorCode err = this->addOption(optionNumber,
+                // Add the segment as Uri-Path option.
+                ErrorCode err = this->addOption(OptionNumber::URI_PATH,
                                                 reinterpret_cast<const uint8_t *>(path + segmentStart),
                                                 segmentLength);
                 if (err != ErrorCode::OK)
@@ -1094,7 +1079,6 @@ namespace Coap
 
         OptionIterator it = this->getOptionIterator();
         Option opt;
-        bool hasQuery = false;
         ErrorCode err;
         while ((err = it.next(opt)) == ErrorCode::OK)
         {
@@ -1115,24 +1099,11 @@ namespace Coap
                     }
                 }
             }
-            else if (opt.number == OptionNumber::URI_QUERY)
-            {
-                // Append '?' before the first query segment, '&' before the following ones.
-                err = append(hasQuery ? '&' : '?');
-                if (err != ErrorCode::OK)
-                {
-                    return err;
-                }
-                hasQuery = true;
-                for (size_t i = 0; i < opt.length; i++)
-                {
-                    err = append(static_cast<char>(opt.value[i]));
-                    if (err != ErrorCode::OK)
-                    {
-                        return err;
-                    }
-                }
-            }
+        }
+        if (path[0] == '\0')
+        {
+            // An empty path is represented as "/".
+            append('/');
         }
         return err == ErrorCode::NOT_FOUND ? ErrorCode::OK : err;
     }
