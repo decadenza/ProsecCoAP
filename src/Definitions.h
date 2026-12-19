@@ -235,6 +235,8 @@ namespace Coap
         REQUEST_ENTITY_TOO_LARGE = MessageCodeEncode(4, 13),
         /** Like HTTP 415 "Unsupported Media MessageType". */
         UNSUPPORTED_CONTENT_FORMAT = MessageCodeEncode(4, 15),
+        /** Like HTTP 429 "Too many requests" */
+        TOO_MANY_REQUESTS = MessageCodeEncode(4, 29),
         // !SECTION End of 4.xx Client Error response codes
 
         // SECTION 5.xx Server Error response codes
