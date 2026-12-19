@@ -11,13 +11,19 @@
 Published documentation points to latest `main`.
 
 ## Details
-This library is an implementation of CoAP protocol ([RFC-7252](https://datatracker.ietf.org/doc/html/rfc7252)) for Arduino devices.
-It is compatible with any Arduino-compatible boards like Uno, Due, Giga, ESP32, ESP8266, Raspberry Pi Pico, etc.
+This library is an implementation of CoAP protocol for any Arduino-compatible boards like Uno, Due, Giga, ESP32, ESP8266, Raspberry Pi Pico, etc.
 It aims to provide all the compulsory protocol functionalities, maintaining the execution lightweight and clearly documenting its API.
 
 ProsecCoAP is published both as an [Arduino Library](https://docs.arduino.cc/libraries/proseccoap/) and in the [PlatformIO registry](https://registry.platformio.org/libraries/decadenza/ProsecCoAP).
 
 Please contribute by reporting bugs and requesting missing functionalities on the [GitHub repository](https://github.com/decadenza/ProsecCoAP).
+
+### Reference RFCs
+- CoAP [RFC 7252](https://www.rfc-editor.org/info/rfc7252/)
+- CoAP Observe Option [RFC 7641](https://www.rfc-editor.org/info/rfc7641/)
+- Block-Wise Transfers [RFC 7959](https://www.rfc-editor.org/info/rfc7959/)
+- Constrained RESTful Environments (CoRE) Link Format [RFC 6690](https://www.rfc-editor.org/info/rfc6690/)
+- "Too Many Requests" Response Code for CoAP [RFC 8516](https://www.rfc-editor.org/info/rfc8516/)
 
 ## How to install
 ### Install from Arduino IDE Library Manager
